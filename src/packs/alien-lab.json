@@ -1,0 +1,143 @@
+{
+  "id": "alien-lab",
+  "name": "Alien Research Center",
+  "version": 1,
+  "author": "Room 439",
+  "description": "A secret lab for a wildcard land. Calibrate every specimen every day and recharge the glowing pads every few days.",
+  "catalogName": "Specimen catalog",
+  "layout": "lab",
+  "lossText": "phased into another dimension",
+  "spellChance": 0.2,
+  "chores": {
+    "calibrate": {
+      "label": "Calibrate",
+      "every": 1,
+      "dieAfter": 2,
+      "scope": "item",
+      "icon": {
+        "palette": { "g": "#7fe0b0", "k": "#2a3040", "y": "#f2cf4a" },
+        "rows": [".kkkk.", "kggggk", "kgyggk", "kggygk", "kggggk", ".kkkk."]
+      }
+    },
+    "recharge": {
+      "label": "Recharge the pads",
+      "every": 3,
+      "dieAfter": 6,
+      "scope": "zone",
+      "icon": {
+        "palette": { "k": "#3a3f4b", "g": "#7fe0b0" },
+        "rows": [".kk.", "kkkk", "kggk", "kggk", "kggk", "kkkk"]
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "glow-sprout",
+      "name": "Glow sprout",
+      "cost": 40,
+      "growDays": 2,
+      "chores": ["calibrate", "recharge"],
+      "harvest": {
+        "mode": "once",
+        "name": "glow sprout",
+        "sell": 95,
+        "icon": {
+          "palette": { "g": "#7fe0b0", "G": "#3fa7a0" },
+          "rows": [".g.g.", "gGgGg", "..G..", "..G.."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#7fe0b0", "G": "#3fa7a0", "p": "#5a6b8a" },
+            "rows": ["..........", "....g.....", "...gGg....", "....G.....", "....G.....", "..pppppp.."]
+          }
+        ],
+        "ready": {
+          "palette": { "g": "#7fe0b0", "G": "#3fa7a0", "l": "#c8fff0", "p": "#5a6b8a" },
+          "rows": ["...l..l...", "..lgllgl..", ".gGgggGg..", "..gGGGg...", "....G.....", "...gGg....", "....G.....", "..pppppp.."]
+        }
+      }
+    },
+    {
+      "id": "space-jelly",
+      "name": "Space jelly",
+      "cost": 120,
+      "growDays": 4,
+      "chores": ["calibrate", "recharge"],
+      "harvest": {
+        "mode": "repeat",
+        "every": 2,
+        "name": "jelly drops",
+        "sell": 70,
+        "icon": {
+          "palette": { "j": "#c58cf2", "J": "#8b5bb8" },
+          "rows": [".jjj.", "jjJjj", "j.j.j"]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "j": "#c58cf2", "J": "#8b5bb8", "w": "#ffffff" },
+            "rows": ["..jjj..", ".jwjjj.", ".jjJjj.", "..j.j.."]
+          }
+        ],
+        "ready": {
+          "palette": { "j": "#c58cf2", "J": "#8b5bb8", "w": "#ffffff" },
+          "rows": ["...jjjjj...", "..jwjjjjjj.", ".jjwjjjjjjj", ".jjjjjJjjjj", ".jJjjjjjJjj", "..j.j.j.j..", "..j..j..j..", ".j...j...j."]
+        }
+      }
+    },
+    {
+      "id": "star-crystal",
+      "name": "Star crystal",
+      "cost": 220,
+      "growDays": 5,
+      "chores": ["calibrate", "recharge"],
+      "motion": "none",
+      "harvest": {
+        "mode": "once",
+        "name": "star crystal",
+        "sell": 520,
+        "icon": {
+          "palette": { "c": "#8fd8ff", "C": "#4f86d9", "w": "#ffffff" },
+          "rows": ["..c..", ".cwc.", "cCcCc", ".cCc.", "..c.."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "c": "#8fd8ff", "C": "#4f86d9", "p": "#5a6b8a" },
+            "rows": ["....c....", "...cCc...", "...cCc...", ".ppppppp."]
+          }
+        ],
+        "ready": {
+          "palette": { "c": "#8fd8ff", "C": "#4f86d9", "w": "#ffffff", "p": "#5a6b8a" },
+          "rows": ["....w....", "...cwc...", "..cCwcc..", ".cCcwccc.", "cCCcwcccc", ".cCcwccc.", "..cCwcc..", "...cCc...", "..ppppp.."]
+        }
+      }
+    }
+  ],
+  "decorations": [
+    {
+      "id": "ufo-plush",
+      "name": "UFO plush",
+      "cost": 35,
+      "slot": "desk",
+      "sprite": {
+        "palette": { "g": "#9aa4ad", "G": "#6f7787", "d": "#8fd8ff", "y": "#f2cf4a" },
+        "rows": ["...ddd...", "..ddddd..", ".ggggggg.", "gGyGyGyGg", ".ggggggg."]
+      }
+    },
+    {
+      "id": "alien-poster",
+      "name": "Alien poster",
+      "cost": 30,
+      "slot": "wall",
+      "sprite": {
+        "palette": { "k": "#1a2a3a", "g": "#7fe0b0", "w": "#ffffff" },
+        "rows": ["kkkkkkkk", "kwkkkkwk", "kkggggkk", "kgkggkgk", "kggggggk", "kkggggkk", "kkkgkkkk", "kwkkkkkk", "kkkkkkkk"]
+      }
+    }
+  ]
+}

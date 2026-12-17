@@ -1,0 +1,153 @@
+{
+  "id": "mine",
+  "name": "Mine Shaft",
+  "version": 1,
+  "author": "Room 439",
+  "description": "Ore veins in the cliff. Clear rubble off every vein every day and oil the mine cart every couple of days. Veins can be mined again and again.",
+  "layout": "cave",
+  "lossText": "caved in",
+  "spellChance": 0.18,
+  "chores": {
+    "clear": {
+      "label": "Clear rubble",
+      "every": 1,
+      "dieAfter": 3,
+      "scope": "item",
+      "icon": {
+        "palette": { "w": "#9b6a45", "s": "#a7b3c9", "S": "#6f7b91" },
+        "rows": [".sss....", "sSSSs...", "s.wSs...", "..w.s...", ".w......", "w......."]
+      }
+    },
+    "oil": {
+      "label": "Oil the cart",
+      "every": 2,
+      "dieAfter": 4,
+      "scope": "zone",
+      "icon": {
+        "palette": { "c": "#e2574c", "C": "#b8302a", "k": "#3a3f4b", "o": "#f2cf4a" },
+        "rows": [".....k..", "....k...", ".cccc...", "cCccco..", "ccccc...", "cCCCc...", ".ccc...."]
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "copper",
+      "name": "Copper vein",
+      "cost": 30,
+      "growDays": 1,
+      "chores": ["clear", "oil"],
+      "harvest": {
+        "mode": "repeat",
+        "every": 1,
+        "name": "copper ore",
+        "sell": 14,
+        "icon": {
+          "palette": { "c": "#e0874a", "C": "#b0582a" },
+          "rows": [".cc.", "cCcc", "ccCc", ".cc."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "s": "#9a9aa6", "S": "#6f6f7d", "c": "#9a6a50" },
+            "rows": ["...ssss.....", "..sSsssss...", ".ssssSssss..", ".sssccsssss.", "ssSsccssSss.", "sssssssccss.", "ssccsssccsS.", ".sccssSssss.", "..sssssss..."]
+          }
+        ],
+        "ready": {
+          "palette": { "s": "#9a9aa6", "S": "#6f6f7d", "c": "#e0874a", "w": "#fff3d6" },
+          "rows": ["...ssss..w..", "..sSsssss...", ".ssssSssss..", ".sssccsssss.", "ssSscwssSss.", "sssssssccss.", "ssccsssccsS.", ".swcssSssss.", "..sssssss..."]
+        }
+      }
+    },
+    {
+      "id": "iron",
+      "name": "Iron vein",
+      "cost": 70,
+      "growDays": 2,
+      "chores": ["clear", "oil"],
+      "harvest": {
+        "mode": "repeat",
+        "every": 2,
+        "name": "iron ore",
+        "sell": 42,
+        "icon": {
+          "palette": { "i": "#c9c3b6", "I": "#8c8578" },
+          "rows": [".ii.", "iIii", "iiIi", ".ii."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "s": "#8a8a96", "S": "#5f5f6d", "i": "#a39c90" },
+            "rows": ["..sssss.....", ".sSsssssss..", "sssiisSssss.", "ssSiisssiis.", "sssssssSiis.", "siissSsssss.", "sSiisssiiss.", ".sssssssss..", "..ssssss...."]
+          }
+        ],
+        "ready": {
+          "palette": { "s": "#8a8a96", "S": "#5f5f6d", "i": "#e6dfcf", "w": "#ffffff" },
+          "rows": ["..sssss...w.", ".sSsssssss..", "sssiwsSssss.", "ssSiisssiis.", "sssssssSiws.", "siissSsssss.", "sSiwsssiiss.", ".sssssssss..", "..ssssss...."]
+        }
+      }
+    },
+    {
+      "id": "geode",
+      "name": "Amethyst geode",
+      "cost": 160,
+      "growDays": 3,
+      "chores": ["clear", "oil"],
+      "harvest": {
+        "mode": "repeat",
+        "every": 3,
+        "name": "amethyst",
+        "sell": 110,
+        "icon": {
+          "palette": { "a": "#a77be0", "A": "#7a4fc0", "w": "#e6d6ff" },
+          "rows": ["..a..", ".awA.", "aawAA", ".aAA.", "..A.."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "s": "#8a8a96", "S": "#5f5f6d", "a": "#7a6a8e" },
+            "rows": ["...sssss....", "..sSsssss...", ".sssaasssS..", "ssSaaaasss..", "sssaaaasSs..", "ssssaassss..", ".sSsssssSs..", "..ssssss...."]
+          }
+        ],
+        "ready": {
+          "palette": { "s": "#8a8a96", "S": "#5f5f6d", "a": "#a77be0", "A": "#7a4fc0", "w": "#e6d6ff" },
+          "rows": ["...sssss..w.", "..sSsssss...", ".sssawsssS..", "ssSawAAsss..", "sssaAwAsSs..", "ssssAAssss..", ".sSsssssSs..", "..ssssss...."]
+        }
+      }
+    }
+  ],
+  "decorations": [
+    {
+      "id": "crystal",
+      "name": "Crystal lamp",
+      "cost": 45,
+      "slot": "desk",
+      "sprite": {
+        "palette": { "a": "#a77be0", "A": "#7a4fc0", "w": "#e6d6ff", "k": "#3a3f4b" },
+        "rows": ["...a....", "..awa...", "..aAa.a.", ".awAAawa", ".aAAAAA.", "..aAAA..", ".kkkkkk.", "kkkkkkkk"]
+      }
+    },
+    {
+      "id": "pickaxe",
+      "name": "Pickaxe on a hook",
+      "cost": 25,
+      "slot": "wall",
+      "sprite": {
+        "palette": { "s": "#a7b3c9", "S": "#6f7b91", "w": "#9b6a45" },
+        "rows": [".sss....", "sSSSs...", "s.wSs...", "..w.s...", ".w......", "w......."]
+      }
+    },
+    {
+      "id": "minecart",
+      "name": "Mine cart planter",
+      "cost": 50,
+      "slot": "floor",
+      "sprite": {
+        "palette": { "g": "#6dbb5c", "G": "#3f8a45", "m": "#8a8a96", "M": "#5f5f6d", "k": "#3a3f4b" },
+        "rows": ["..g.gG.g....", ".gGgGgGgGg..", "mmmmmmmmmmmm", "mMmmmmmmmmMm", "mMmmmmmmmmMm", ".mmmmmmmmmm.", "..kk....kk.."]
+      }
+    }
+  ]
+}

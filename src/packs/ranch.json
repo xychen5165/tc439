@@ -1,0 +1,156 @@
+{
+  "id": "ranch",
+  "name": "Little Ranch",
+  "version": 1,
+  "author": "Room 439",
+  "description": "A fenced pasture. Feed every animal every day and mow the lawn every few days. Animals give eggs, wool and milk again and again.",
+  "layout": "pasture",
+  "lossText": "ran off to a better-run farm",
+  "spellChance": 0.15,
+  "chores": {
+    "feed": {
+      "label": "Feed",
+      "every": 1,
+      "dieAfter": 2,
+      "scope": "item",
+      "icon": {
+        "palette": { "y": "#f2cf4a", "Y": "#d9a52a", "b": "#9b6a45" },
+        "rows": ["..y.y...", ".yYyYy..", "yYyYyYy.", ".yYyYy..", "bbbbbbbb", ".bbbbbb.", "..bbbb.."]
+      }
+    },
+    "mow": {
+      "label": "Mow the lawn",
+      "every": 3,
+      "dieAfter": 6,
+      "scope": "zone",
+      "icon": {
+        "palette": { "g": "#6dbb5c", "r": "#e2574c", "k": "#3a3f4b" },
+        "rows": ["g.g..g..", "gggg.gg.", "......k.", ".....k..", ".rrrrr..", "rrrrrrr.", ".k...k.."]
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "chicken",
+      "name": "Chicken",
+      "cost": 40,
+      "growDays": 2,
+      "motion": "wander",
+      "chores": ["feed", "mow"],
+      "harvest": {
+        "mode": "repeat",
+        "every": 1,
+        "name": "egg",
+        "sell": 12,
+        "icon": {
+          "palette": { "e": "#f7efdf", "E": "#e0d2b6" },
+          "rows": [".ee.", "eeee", "eeeE", "eeEE", ".EE."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "y": "#f5d75a", "o": "#f29c38", "k": "#2c2230" },
+            "rows": ["..yy..", ".ykyo.", ".yyyy.", "yyyyyy", ".yyyy.", "..o.o."]
+          }
+        ],
+        "ready": {
+          "palette": { "w": "#f7f4ee", "W": "#dcd6ca", "r": "#e2473c", "o": "#f29c38", "k": "#2c2230" },
+          "rows": ["..rr......", ".wwww.....", "owkww.....", "owwww...w.", ".wwwwwwwww", ".wwWWwwwww", "..wwWWwww.", "...wwwww..", "....o.o...", "...oo.oo.."]
+        }
+      }
+    },
+    {
+      "id": "sheep",
+      "name": "Sheep",
+      "cost": 90,
+      "growDays": 3,
+      "motion": "wander",
+      "chores": ["feed", "mow"],
+      "harvest": {
+        "mode": "repeat",
+        "every": 3,
+        "name": "wool",
+        "sell": 60,
+        "icon": {
+          "palette": { "w": "#f2efe8", "W": "#d6d1c6" },
+          "rows": [".www.", "wWwww", "wwWww", "wwwWw", ".www."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "w": "#f2efe8", "W": "#d6d1c6", "k": "#4a3b3f", "e": "#f7f4ee" },
+            "rows": [".wwwww..", "wwwwwwkk", "wwWwwkek", "wwwwwwkk", ".wwwww..", ".k.k.k.."]
+          }
+        ],
+        "ready": {
+          "palette": { "w": "#f2efe8", "W": "#d6d1c6", "k": "#4a3b3f", "e": "#f7f4ee" },
+          "rows": ["..wwwwwww...", ".wwwWwwwwwk.", "wwwwwwwwwkkk", "wWwwwwWwwkek", "wwwwwwwwwkk.", ".wwwWwwwww..", "..wwwwwww...", "..k.k..k.k..", "..k.k..k.k.."]
+        }
+      }
+    },
+    {
+      "id": "cow",
+      "name": "Cow",
+      "cost": 150,
+      "growDays": 4,
+      "motion": "wander",
+      "chores": ["feed", "mow"],
+      "harvest": {
+        "mode": "repeat",
+        "every": 2,
+        "name": "milk",
+        "sell": 75,
+        "icon": {
+          "palette": { "g": "#cfe6f2", "w": "#f7f4ee", "b": "#4f86d9" },
+          "rows": [".bb.", ".gg.", "gwwg", "gwwg", "gbbg", "gwwg", "gggg"]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "w": "#f7f4ee", "k": "#3a3036", "p": "#f3a3a8" },
+            "rows": [".......k.", ".wwkwwwkk", "wkkwwwwkk", "wwwwkwwpp", ".wwwwwww.", ".k.k..k.k"]
+          }
+        ],
+        "ready": {
+          "palette": { "w": "#f7f4ee", "k": "#3a3036", "p": "#f3a3a8", "h": "#d9c08a" },
+          "rows": ["............h.h", ".wwwwkkwwwwwkkk", "wwkkwwkkwwwwkwk", "wkkkwwwwwwwwkkk", "wwwwwwwkkwwwppp", "wwwwwwwkkwwww..", ".wwwwwwwwwwww..", ".kk.kk...kk.kk.", ".kk.kk...kk.kk."]
+        }
+      }
+    }
+  ],
+  "decorations": [
+    {
+      "id": "cowplush",
+      "name": "Cow plushie",
+      "cost": 40,
+      "slot": "desk",
+      "sprite": {
+        "palette": { "w": "#f7f4ee", "k": "#3a3036", "p": "#f3a3a8" },
+        "rows": ["k......k", "kwwwwwwk", ".wkwwkw.", ".wwwwww.", ".wpppppw", "wwwkkwww", "wkkwwwkw", ".ww..ww."]
+      }
+    },
+    {
+      "id": "horseshoe",
+      "name": "Lucky horseshoe",
+      "cost": 20,
+      "slot": "wall",
+      "sprite": {
+        "palette": { "s": "#a7b3c9", "S": "#6f7b91" },
+        "rows": ["ss....ss", "sS....Ss", "sS....Ss", "sS....Ss", ".sS..Ss.", "..ssss.."]
+      }
+    },
+    {
+      "id": "haybale",
+      "name": "Hay bale seat",
+      "cost": 30,
+      "slot": "floor",
+      "sprite": {
+        "palette": { "y": "#e8c86a", "Y": "#c9a443", "b": "#9b6a45" },
+        "rows": [".yyyyyyyyyy.", "yYyyyYyyyYyy", "yyyyyyyyyyyy", "bbbbbbbbbbbb", "yyYyyyyYyyyy", "yyyyYyyyyyYy", "yYyyyyyYyyyy", ".YYYYYYYYYY."]
+      }
+    }
+  ]
+}

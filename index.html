@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Room 439 · Technical Computing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- 0. Enter your invitation code -->
+      <section id="screen-invite" class="screen" hidden>
+        <header class="setup-head">
+          <div class="brand">Room 439 <span>Technical Computing</span></div>
+        </header>
+        <div class="invite-wrap">
+          <form class="panel invite" id="i-form">
+            <h3>Enter your invitation code</h3>
+            <p class="hint">Everyone in 439 gets their own code. It decides your name, so nobody can pretend to be you.</p>
+            <input id="i-code" autocomplete="off" spellcheck="false" placeholder="TC439-XXXX-XXXX-XXXX" aria-label="Invitation code" />
+            <div class="row"><button class="btn primary" id="i-go" type="submit">Enter Room 439 →</button></div>
+            <p class="errors" id="i-error" role="alert"></p>
+            <div id="i-tryout" hidden>
+              <p class="hint">No invitation codes are set up yet, so you can try it out without one.</p>
+              <button class="btn small" type="button" id="i-tryout-btn">Try it out</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 1. Set up your character -->
+      <section id="screen-wardrobe" class="screen" hidden>
+        <header class="setup-head">
+          <div class="brand">Room 439 <span>Technical Computing</span></div>
+          <div class="steps"><b>1 · Character</b> → 2 · Cubicle → 3 · Office</div>
+        </header>
+        <div class="wardrobe">
+          <div class="mirror panel">
+            <label class="name-field">Your name<input id="w-name" maxlength="20" placeholder="e.g. Xin" /></label>
+            <div class="mirror-frame"><canvas id="w-preview" width="180" height="260"></canvas></div>
+            <div class="row center">
+              <button class="btn small" data-view="front">Front</button>
+              <button class="btn small" data-view="side">Side</button>
+              <button class="btn small" data-view="back">Back</button>
+              <button class="btn small" id="w-random">🎲 Surprise me</button>
+            </div>
+          </div>
+          <div class="closet panel">
+            <nav class="tabs" id="w-tabs"></nav>
+            <div id="w-body" class="closet-body"></div>
+          </div>
+        </div>
+        <footer class="setup-foot"><span class="hint" id="w-hint"></span><button class="btn primary" id="w-next">Next: pick your cubicle →</button></footer>
+      </section>
+
+      <!-- 2. Set up your cubicle -->
+      <section id="screen-cubicle" class="screen" hidden>
+        <header class="setup-head">
+          <div class="brand">Room 439 <span>Technical Computing</span></div>
+          <div class="steps">1 · Character → <b>2 · Cubicle</b> → 3 · Office</div>
+        </header>
+        <div class="cubicle">
+          <div class="panel map-panel">
+            <div class="row spread"><h3 id="c-left-title">Pick your desk</h3><button class="btn small" id="c-switch" hidden>Change desk</button></div>
+            <div class="map-wrap">
+              <canvas id="c-map" width="480" height="288"></canvas>
+              <canvas id="c-zoom" width="420" height="440" hidden></canvas>
+            </div>
+            <p class="hint" id="c-hint">Green desks are free. Click one to claim it.</p>
+          </div>
+          <div class="panel decor-panel">
+            <h3 id="c-title">Design your own cubicle space</h3>
+            <div class="coins-line">You have <b id="c-coins">0</b> 🍞</div>
+            <div id="c-slots"></div>
+          </div>
+        </div>
+        <footer class="setup-foot"><button class="btn" id="c-back">← Back to wardrobe</button><button class="btn primary" id="c-done">Enter Room 439 →</button></footer>
+      </section>
+
+      <!-- 3. Main view: office or farm -->
+      <section id="screen-main" class="screen" hidden>
+        <header class="topbar">
+          <div class="brand">Room 439</div>
+          <nav class="actions">
+            <button class="btn tab" id="go-office">🏢 Office</button>
+            <button class="btn tab" id="go-farm">🌱 My farm</button>
+            <span class="farm-only" id="farm-actions"></span>
+            <button class="btn" id="go-settings">⚙️ Settings</button>
+          </nav>
+          <div class="clock" id="clock" aria-live="off"></div>
+          <div class="coins" id="my-coins"></div>
+          <button class="profile" id="profile" title="Your profile"></button>
+        </header>
+        <div class="main-body">
+          <div class="stage">
+            <div id="game"></div>
+            <div id="overlay"></div>
+            <div id="farm-tools" class="farm-tools" hidden></div>
+            <div id="viewing" class="viewing" hidden></div>
+          </div>
+          <aside class="players panel">
+            <h3 id="list-title">Who's here</h3>
+            <ol id="player-list"></ol>
+            <div id="farm-log" class="farm-log farm-only"></div>
+          </aside>
+        </div>
+        <footer class="statusbar" id="statusbar"></footer>
+      </section>
+    </div>
+    <div id="pop" class="pop" hidden></div>
+    <div id="modal" class="modal" hidden></div>
+    <div id="toasts"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

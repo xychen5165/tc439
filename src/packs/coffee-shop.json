@@ -1,0 +1,147 @@
+{
+  "id": "coffee-shop",
+  "name": "Coffee Shop",
+  "version": 1,
+  "author": "Room 439",
+  "description": "A tiny cafe for a wildcard land. Wipe down every machine every day and restock the beans every couple of days. Machines keep making things to sell.",
+  "catalogName": "Cafe supply catalog",
+  "layout": "shop",
+  "lossText": "broke down for good",
+  "spellChance": 0.15,
+  "chores": {
+    "wipe": {
+      "label": "Wipe it down",
+      "every": 1,
+      "dieAfter": 3,
+      "scope": "item",
+      "icon": {
+        "palette": { "y": "#f2cf4a", "Y": "#c9a443", "b": "#4fa3e0" },
+        "rows": ["..b.b...", ".b......", "yyyyyy..", "yYyYyy..", "yyyyyy.."]
+      }
+    },
+    "restock": {
+      "label": "Restock beans",
+      "every": 2,
+      "dieAfter": 5,
+      "scope": "zone",
+      "icon": {
+        "palette": { "s": "#c9a07a", "S": "#9b6a45", "b": "#5a3420" },
+        "rows": [".ssss.", "sSSSSs", "ssbbss", "sbssbs", "ssbbss", ".ssss."]
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "drip-coffee",
+      "name": "Drip coffee pot",
+      "cost": 30,
+      "growDays": 1,
+      "chores": ["wipe", "restock"],
+      "motion": "none",
+      "harvest": {
+        "mode": "repeat",
+        "every": 1,
+        "name": "coffee",
+        "sell": 14,
+        "icon": {
+          "palette": { "w": "#f4efe4", "c": "#6b4129" },
+          "rows": ["wcccw", "wcccww", "wcccw.", ".www."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "k": "#3a3f4b", "K": "#59606e", "g": "#cfe6f2" },
+            "rows": ["kkkkkkkk", "kKKKKKKk", "kk....kk", "kk....kk", "kgggg.kk", "kg..g.kk", "kgggg.kk", "kkkkkkkk"]
+          }
+        ],
+        "ready": {
+          "palette": { "k": "#3a3f4b", "K": "#59606e", "g": "#cfe6f2", "c": "#6b4129", "s": "#ffffff" },
+          "rows": ["..s.s...", "...s....", "kkkkkkkk", "kKKKKKKk", "kk....kk", "kk....kk", "kgggg.kk", "kcccc.kk", "kcccc.kk", "kkkkkkkk"]
+        }
+      }
+    },
+    {
+      "id": "bread-oven",
+      "name": "Bread oven",
+      "cost": 90,
+      "growDays": 3,
+      "chores": ["wipe", "restock"],
+      "motion": "none",
+      "harvest": {
+        "mode": "repeat",
+        "every": 2,
+        "name": "fresh loaves",
+        "sell": 60,
+        "icon": {
+          "palette": { "b": "#d9974a", "B": "#a8692e" },
+          "rows": [".bbb.", "bBbBb", "bbbbb"]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "r": "#b8573f", "R": "#8a3f2f", "d": "#2a2329" },
+            "rows": ["..rrrrrr..", ".rRrrrrRr.", "rrrrrrrrrr", "rRddddddRr", "rRddddddRr", "rRddddddRr", "rrrrrrrrrr", "RRRRRRRRRR"]
+          }
+        ],
+        "ready": {
+          "palette": { "r": "#b8573f", "R": "#8a3f2f", "o": "#f29c38", "b": "#d9974a" },
+          "rows": ["..rrrrrr..", ".rRrrrrRr.", "rrrrrrrrrr", "rRoooooorr", "rRobbobbRr", "rRobbobbRr", "rrrrrrrrrr", "RRRRRRRRRR"]
+        }
+      }
+    },
+    {
+      "id": "espresso",
+      "name": "Espresso machine",
+      "cost": 160,
+      "growDays": 3,
+      "chores": ["wipe", "restock"],
+      "motion": "none",
+      "harvest": {
+        "mode": "repeat",
+        "every": 2,
+        "name": "espressos",
+        "sell": 95,
+        "icon": {
+          "palette": { "w": "#f4efe4", "c": "#3a2416" },
+          "rows": ["w..w", "wccw", "wccww", ".ww.."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "m": "#c0c6ce", "M": "#8c939c", "k": "#3a3f4b" },
+            "rows": ["mmmmmmmmmm", "mMMMMMMMMm", "mkmmmmmmkm", "mmMMMMMMmm", "m.kk..kk.m", "m........m", "m.MM..MM.m", "mmmmmmmmmm"]
+          }
+        ],
+        "ready": {
+          "palette": { "m": "#c0c6ce", "M": "#8c939c", "k": "#3a3f4b", "w": "#f4efe4", "s": "#ffffff" },
+          "rows": ["..s....s..", "mmmmmmmmmm", "mMMMMMMMMm", "mkmmmmmmkm", "mmMMMMMMmm", "m.kk..kk.m", "m........m", "m.ww..ww.m", "mmmmmmmmmm"]
+        }
+      }
+    }
+  ],
+  "decorations": [
+    {
+      "id": "latte",
+      "name": "Latte art mug",
+      "cost": 20,
+      "slot": "desk",
+      "sprite": {
+        "palette": { "w": "#f4efe4", "c": "#c49a64", "C": "#6b4129" },
+        "rows": ["wwwwww..", "wcCCcw..", "wcccCwww", "wccccw.w", "wccccwww", ".wwww..."]
+      }
+    },
+    {
+      "id": "cafe-sign",
+      "name": "Cafe chalk sign",
+      "cost": 25,
+      "slot": "wall",
+      "sprite": {
+        "palette": { "k": "#2f3542", "w": "#f4efe4", "b": "#c49a64" },
+        "rows": ["kkkkkkkkkk", "kwkwkbbbkk", "kwwwkbkbkk", "kwkwkbbbkk", "kkkkkkkkkk"]
+      }
+    }
+  ]
+}

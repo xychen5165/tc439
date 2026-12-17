@@ -1,0 +1,145 @@
+{
+  "id": "pond",
+  "name": "Fish Pond",
+  "version": 1,
+  "author": "Room 439",
+  "description": "A little pond. Feed every fish every day and skim the pond every few days. Fish breed babies you can sell.",
+  "layout": "pond",
+  "lossText": "went belly-up",
+  "spellChance": 0.15,
+  "chores": {
+    "feed": {
+      "label": "Feed",
+      "every": 1,
+      "dieAfter": 2,
+      "scope": "item",
+      "icon": {
+        "palette": { "c": "#e8c27a", "C": "#c49a4a", "r": "#e2574c" },
+        "rows": ["..c..c..", ".c.r..c.", "...c.r..", ".r..c...", "cCCCCCCc", ".CccccC.", "..CCCC.."]
+      }
+    },
+    "skim": {
+      "label": "Skim the pond",
+      "every": 3,
+      "dieAfter": 6,
+      "scope": "zone",
+      "icon": {
+        "palette": { "w": "#9b6a45", "n": "#f4efe4" },
+        "rows": ["w.......", ".w......", "..w.....", "...wnnn.", "...nnnnn", "...nnnnn", "....nnn."]
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "goldfish",
+      "name": "Goldfish",
+      "cost": 25,
+      "growDays": 2,
+      "motion": "swim",
+      "chores": ["feed", "skim"],
+      "harvest": {
+        "mode": "repeat",
+        "every": 2,
+        "name": "baby goldfish",
+        "sell": 20,
+        "icon": {
+          "palette": { "o": "#f29c38", "k": "#2c2230" },
+          "rows": [".ooo.o", "okoooo", ".ooo.o"]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "o": "#f29c38", "k": "#2c2230" },
+            "rows": [".ooo.o", "okoooo", ".ooo.o"]
+          }
+        ],
+        "ready": {
+          "palette": { "o": "#f29c38", "O": "#d06a1c", "w": "#fff3d6", "k": "#2c2230" },
+          "rows": ["...oooo....", ".ooooOoo.oo", "okwoooOoooo", "ooooooOoooo", ".ooooOoo.oo", "...oooo...."]
+        }
+      }
+    },
+    {
+      "id": "koi",
+      "name": "Koi",
+      "cost": 70,
+      "growDays": 4,
+      "motion": "swim",
+      "chores": ["feed", "skim"],
+      "harvest": {
+        "mode": "repeat",
+        "every": 3,
+        "name": "koi fry",
+        "sell": 55,
+        "icon": {
+          "palette": { "w": "#f7f4ee", "r": "#e2473c", "k": "#2c2230" },
+          "rows": [".wrr.w", "kwwrww", ".www.w"]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "w": "#f7f4ee", "r": "#e2473c", "k": "#2c2230" },
+            "rows": [".wrr.w", "kwwrww", ".www.w"]
+          }
+        ],
+        "ready": {
+          "palette": { "w": "#f7f4ee", "r": "#e2473c", "k": "#2c2230", "g": "#d6d1c6" },
+          "rows": ["...wwrr.....", ".wwrrwwww.ww", "wkwwwrrwwwww", "wwwwrrwwwgww", ".wwwwwwrw.ww", "...wwww....."]
+        }
+      }
+    },
+    {
+      "id": "catfish",
+      "name": "Whiskered catfish",
+      "cost": 120,
+      "growDays": 5,
+      "motion": "swim",
+      "chores": ["feed", "skim"],
+      "harvest": {
+        "mode": "once",
+        "name": "prize catfish",
+        "sell": 330,
+        "icon": {
+          "palette": { "c": "#8a7a66", "l": "#b9a98e", "k": "#2c2230" },
+          "rows": [".cccc.c", "ckcccc.", ".llll.c"]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "c": "#8a7a66", "l": "#b9a98e", "k": "#2c2230" },
+            "rows": [".cccc.c", "ckccccc", ".llll.c"]
+          }
+        ],
+        "ready": {
+          "palette": { "c": "#8a7a66", "C": "#6a5a48", "l": "#b9a98e", "k": "#2c2230" },
+          "rows": ["....cccc......", "..cccCcccc..cc", "Cckccccccccccc", "Cccccccccccccc", ".llllllllcc.cc", "..llllll......"]
+        }
+      }
+    }
+  ],
+  "decorations": [
+    {
+      "id": "tank",
+      "name": "Mini fish tank",
+      "cost": 35,
+      "slot": "desk",
+      "sprite": {
+        "palette": { "f": "#3a3f4b", "w": "#7fc8e8", "W": "#a8e0f5", "o": "#f29c38", "g": "#6dbb5c", "s": "#e6d29a" },
+        "rows": ["ffffffffffff", "fWwwwwwwwwwf", "fwwwwwwwwgwf", "fwwoowwwwgwf", "fwoowwwwgwwf", "fwwwwwwwgwwf", "fssssssssssf", "ffffffffffff"]
+      }
+    },
+    {
+      "id": "fishposter",
+      "name": "Gone fishin' poster",
+      "cost": 20,
+      "slot": "wall",
+      "sprite": {
+        "palette": { "p": "#f4efe4", "b": "#7fc8e8", "o": "#f29c38", "k": "#2c2230", "r": "#e2574c" },
+        "rows": ["pppppppppp", "pbbbbbbbbp", "pbbbbbbbbp", "pbboooobbp", "pbookoooop", "pbboooobbp", "pbbbbbbbbp", "pprrrrrrpp", "pppppppppp"]
+      }
+    }
+  ]
+}

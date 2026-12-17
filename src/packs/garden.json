@@ -1,0 +1,288 @@
+{
+  "id": "garden",
+  "name": "Veggie Garden",
+  "version": 1,
+  "author": "Room 439",
+  "description": "Rows of tilled soil. Plant what's in season, water every plant every day, and add compost to the whole field every few days.",
+  "catalogName": "Seed catalog",
+  "layout": "plots",
+  "lossText": "wilted",
+  "spellChance": 0.15,
+  "chores": {
+    "water": {
+      "label": "Water",
+      "every": 1,
+      "dieAfter": 2,
+      "scope": "item",
+      "icon": {
+        "palette": { "b": "#4fa3e0", "l": "#a8dcff" },
+        "rows": ["...b...", "..bbb..", ".bbbbb.", "bblbbbb", "blbbbbb", "bbbbbbb", ".bbbbb.", "..bbb.."]
+      }
+    },
+    "compost": {
+      "label": "Add compost",
+      "every": 3,
+      "dieAfter": 6,
+      "scope": "zone",
+      "icon": {
+        "palette": { "s": "#c49a64", "d": "#8a6440", "g": "#6dbb5c" },
+        "rows": ["..g.g...", "...g....", ".ssssss.", "ssdsssss", "ssssdsss", "sdssssds", "ssssssss", ".ssssss."]
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "carrot",
+      "name": "Carrot",
+      "cost": 10,
+      "growDays": 2,
+      "seasons": ["spring", "fall"],
+      "chores": ["water", "compost"],
+      "harvest": {
+        "mode": "once",
+        "name": "carrot",
+        "sell": 24,
+        "icon": {
+          "palette": { "o": "#f08a2c", "g": "#6dbb5c" },
+          "rows": [".g.g.", "..g..", ".ooo.", ".ooo.", "..oo.", "..o.."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "s": "#8a5a3b" },
+            "rows": ["..........", "..........", "..........", "...gg.gg..", "..gGg.gGg.", "....gGg...", ".....G....", ".....G....", "....sss...", ".........."]
+          },
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "o": "#f08a2c" },
+            "rows": ["..g...g...", ".gGg.gGg..", "..gGgGg...", "...gGg.g..", ".g..G.gG..", ".gG.G.G...", "..gGGG....", "....G.....", "...ooo....", ".........."]
+          }
+        ],
+        "ready": {
+          "palette": { "g": "#6dbb5c", "G": "#3f8a45", "o": "#f08a2c", "O": "#c8601c" },
+          "rows": ["..g..g....", ".gGggGg...", "..gGGg.g..", "...gGgGg..", "....GG....", "...oooo...", "...oOooo..", "...ooooo..", "....oOo...", "....ooo...", ".....o....", ".........."]
+        }
+      }
+    },
+    {
+      "id": "tomato",
+      "name": "Tomato vine",
+      "cost": 25,
+      "growDays": 3,
+      "seasons": ["summer"],
+      "chores": ["water", "compost"],
+      "harvest": {
+        "mode": "repeat",
+        "every": 2,
+        "name": "tomatoes",
+        "sell": 18,
+        "icon": {
+          "palette": { "r": "#e2473c", "R": "#b8302a", "g": "#6dbb5c", "w": "#ff9a8a" },
+          "rows": ["..g..", ".rgr.", "rwrrr", "rrrrR", ".rrR."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "s": "#8a5a3b" },
+            "rows": ["..........", "..........", "..........", "...gg.gg..", "..gGg.gGg.", "....gGg...", ".....G....", ".....G....", "....sss...", ".........."]
+          },
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "b": "#9b6a45" },
+            "rows": ["....g.......", "...gGg..g...", "..gggGg.Gg..", ".gGgggggGg..", ".gggggGgggg.", "..gGgggggg..", ".gggggGgg.g.", "..gggggGg...", "...gggg.....", ".....G......", "....bGb.....", "...bbbbb...."]
+          }
+        ],
+        "ready": {
+          "palette": { "g": "#6dbb5c", "G": "#3f8a45", "b": "#9b6a45", "r": "#e2473c", "w": "#ff9a8a" },
+          "rows": ["....g.......", "...gGg..g...", "..gwrGg.Gg..", ".gGrrgggGg..", ".ggggggwrgg.", "..gGgggrrg..", ".gwrgGggg.g.", "..rrgggGg...", "...gggg.....", ".....G......", "....bGb.....", "...bbbbb...."]
+        }
+      }
+    },
+    {
+      "id": "sunflower",
+      "name": "Sunflower",
+      "cost": 40,
+      "growDays": 4,
+      "seasons": ["summer"],
+      "chores": ["water", "compost"],
+      "harvest": {
+        "mode": "once",
+        "name": "sunflower",
+        "sell": 100,
+        "icon": {
+          "palette": { "y": "#f5cf3f", "b": "#7a4b2a" },
+          "rows": [".yyy.", "yybyy", "ybbby", "yybyy", ".yyy."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "s": "#8a5a3b" },
+            "rows": ["..........", "..........", "..........", "...gg.gg..", "..gGg.gGg.", "....gGg...", ".....G....", ".....G....", "....sss...", ".........."]
+          },
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "s": "#8a5a3b" },
+            "rows": ["....gg....", "...gGGg...", "....gg....", "....G.....", "..ggG.....", "..gGG.gg..", "....GgGg..", "....G.....", "....G.....", "....G.....", "...sss...."]
+          }
+        ],
+        "ready": {
+          "palette": { "y": "#f5cf3f", "Y": "#e0a92a", "b": "#7a4b2a", "B": "#5a3420", "g": "#6dbb5c", "G": "#3f8a45", "s": "#8a5a3b" },
+          "rows": ["....yyyy....", "...yYbbYy...", "..yYbBBbYy..", "..ybBbbBby..", "..yYbBBbYy..", "...yYbbYy...", "....yyyy....", ".....GG.....", "...gGGG.....", "...gg.G.gg..", "......GgGg..", "......G.....", "......G.....", ".....sss...."]
+        }
+      }
+    },
+    {
+      "id": "pumpkin",
+      "name": "Giant pumpkin",
+      "cost": 80,
+      "growDays": 5,
+      "seasons": ["fall"],
+      "chores": ["water", "compost"],
+      "harvest": {
+        "mode": "once",
+        "name": "giant pumpkin",
+        "sell": 215,
+        "icon": {
+          "palette": { "o": "#f08a2c", "O": "#c8601c", "G": "#3f8a45" },
+          "rows": ["..G..", ".ooo.", "oOoOo", "oOoOo", ".ooo."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "s": "#8a5a3b" },
+            "rows": ["..........", "..........", "..........", "...gg.gg..", "..gGg.gGg.", "....gGg...", ".....G....", ".....G....", "....sss...", ".........."]
+          },
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "p": "#9cc45a", "P": "#6f9a3c" },
+            "rows": ["..g.....gg..", ".gGg...gGg..", "..gGgggGg...", "....GG......", "...pppp.....", "..pPpPpp....", "..pppppp....", "...pppp....."]
+          }
+        ],
+        "ready": {
+          "palette": { "o": "#f08a2c", "O": "#c8601c", "l": "#f7b25a", "G": "#3f8a45", "g": "#6dbb5c" },
+          "rows": ["......Gg......", "......G.g.....", "...ooooooooo..", "..oOlooOoooOo.", ".ooOlooOoooOoo", ".ooOoooOoooOoo", ".ooOoooOoooOoo", "..oOoooOoooOo.", "...ooooooooo.."]
+        }
+      }
+    },
+    {
+      "id": "lettuce",
+      "name": "Butter lettuce",
+      "cost": 15,
+      "growDays": 2,
+      "seasons": ["spring"],
+      "chores": ["water", "compost"],
+      "harvest": {
+        "mode": "once",
+        "name": "lettuce",
+        "sell": 34,
+        "icon": {
+          "palette": { "l": "#a6dd82", "g": "#6dbb5c" },
+          "rows": [".lll.", "lglgl", "lgggl", ".lgl."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "s": "#8a5a3b" },
+            "rows": ["..........", "..........", "..........", "...gg.gg..", "..gGg.gGg.", "....gGg...", ".....G....", ".....G....", "....sss...", ".........."]
+          }
+        ],
+        "ready": {
+          "palette": { "l": "#a6dd82", "g": "#6dbb5c", "G": "#3f8a45" },
+          "rows": ["...l..l...", "..lgllgl..", ".lglglggl.", ".lggGGggl.", "lgGgllgGgl", "lgglGGlggl", ".lggggggl.", "..llllll.."]
+        }
+      }
+    },
+    {
+      "id": "garlic",
+      "name": "Garlic",
+      "cost": 10,
+      "growDays": 3,
+      "seasons": ["fall", "winter"],
+      "chores": ["water", "compost"],
+      "harvest": {
+        "mode": "once",
+        "name": "garlic",
+        "sell": 30,
+        "icon": {
+          "palette": { "w": "#f4efe4", "p": "#d9b8d0", "g": "#6dbb5c" },
+          "rows": ["..g..", "..g..", ".www.", "wwpww", ".www."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "s": "#8a5a3b" },
+            "rows": ["....g...", "....g...", "...gG...", "...G....", "...G....", "..sss..."]
+          }
+        ],
+        "ready": {
+          "palette": { "g": "#6dbb5c", "G": "#3f8a45", "w": "#f4efe4", "W": "#d8d0c0", "p": "#d9b8d0" },
+          "rows": ["..g...g.", "..gG.Gg.", "...gGg..", "....G...", "....G...", "...www..", "..wWwpw.", ".wwWwwpw", ".wwWwwww", "..wwwww.", "...W.W.."]
+        }
+      }
+    },
+    {
+      "id": "kale",
+      "name": "Winter kale",
+      "cost": 20,
+      "growDays": 3,
+      "seasons": ["fall", "winter"],
+      "chores": ["water", "compost"],
+      "harvest": {
+        "mode": "repeat",
+        "every": 2,
+        "name": "kale leaves",
+        "sell": 16,
+        "icon": {
+          "palette": { "k": "#3f8a65", "K": "#2c6a4c" },
+          "rows": [".k.k.", "kkKkk", ".kKk.", "..K.."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "s": "#8a5a3b" },
+            "rows": ["..........", "..........", "..........", "...gg.gg..", "..gGg.gGg.", "....gGg...", ".....G....", ".....G....", "....sss...", ".........."]
+          }
+        ],
+        "ready": {
+          "palette": { "k": "#3f8a65", "K": "#2c6a4c", "l": "#6fb88a", "s": "#c8e6f0" },
+          "rows": ["..k.s..k..", ".kkk.lkkk.", "kklkkkklkk", ".kKklkKkk.", "kkkKkKkklk", ".kklKKkkk.", "..kkKKkk..", "....KK....", "....KK...."]
+        }
+      }
+    }
+  ],
+  "decorations": [
+    {
+      "id": "cactus",
+      "name": "Desk cactus",
+      "cost": 15,
+      "slot": "desk",
+      "sprite": {
+        "palette": { "g": "#5fa35a", "G": "#3f7a45", "f": "#ec8fb8", "p": "#c46a46", "P": "#9c4e34" },
+        "rows": ["...f....", "..ggg...", "g.gGg...", "gggGg.g.", ".ggGgggg", "..gGg...", "..ggg...", ".ppppp..", ".pPPPp..", "..ppp..."]
+      }
+    },
+    {
+      "id": "vase",
+      "name": "Sunflower vase",
+      "cost": 30,
+      "slot": "desk",
+      "sprite": {
+        "palette": { "y": "#f5cf3f", "b": "#7a4b2a", "g": "#6dbb5c", "v": "#7fc8e8", "V": "#4f9cc4" },
+        "rows": [".yyy....", "yybyy.yy", ".yyy.ybby", "..g...yy.", "..g..g...", "..gggg...", ".vvvvv...", ".vVvvv...", ".vvvvv...", "..vvv...."]
+      }
+    },
+    {
+      "id": "fern",
+      "name": "Floor fern",
+      "cost": 25,
+      "slot": "floor",
+      "sprite": {
+        "palette": { "g": "#6dbb5c", "G": "#3f8a45", "p": "#e9e3d6", "P": "#bfb7a6" },
+        "rows": ["....g..g....", "..g.gG.G.g..", ".gG..gGg..Gg", "g..gGgGgGg..", ".gGg.GGG.gG.", "..ggGgGgGg..", "...gGGGGg...", "..pppppppp..", "..pPpppppP..", "...pppppp...", "...pppppp..."]
+      }
+    }
+  ]
+}
