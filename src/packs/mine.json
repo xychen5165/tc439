@@ -34,13 +34,13 @@
       "id": "copper",
       "name": "Copper vein",
       "cost": 30,
-      "growDays": 1,
+      "growDays": 2,
       "chores": ["clear", "oil"],
       "harvest": {
         "mode": "repeat",
         "every": 1,
         "name": "copper ore",
-        "sell": 14,
+        "sell": 4,
         "icon": {
           "palette": { "c": "#e0874a", "C": "#b0582a" },
           "rows": [".cc.", "cCcc", "ccCc", ".cc."]
@@ -63,13 +63,13 @@
       "id": "iron",
       "name": "Iron vein",
       "cost": 70,
-      "growDays": 2,
+      "growDays": 3,
       "chores": ["clear", "oil"],
       "harvest": {
         "mode": "repeat",
         "every": 2,
         "name": "iron ore",
-        "sell": 42,
+        "sell": 10,
         "icon": {
           "palette": { "i": "#c9c3b6", "I": "#8c8578" },
           "rows": [".ii.", "iIii", "iiIi", ".ii."]
@@ -92,13 +92,13 @@
       "id": "geode",
       "name": "Amethyst geode",
       "cost": 160,
-      "growDays": 3,
+      "growDays": 5,
       "chores": ["clear", "oil"],
       "harvest": {
         "mode": "repeat",
         "every": 3,
         "name": "amethyst",
-        "sell": 110,
+        "sell": 20,
         "icon": {
           "palette": { "a": "#a77be0", "A": "#7a4fc0", "w": "#e6d6ff" },
           "rows": ["..a..", ".awA.", "aawAA", ".aAA.", "..A.."]
@@ -125,8 +125,8 @@
       "cost": 45,
       "slot": "desk",
       "sprite": {
-        "palette": { "a": "#a77be0", "A": "#7a4fc0", "w": "#e6d6ff", "k": "#3a3f4b" },
-        "rows": ["...a....", "..awa...", "..aAa.a.", ".awAAawa", ".aAAAAA.", "..aAAA..", ".kkkkkk.", "kkkkkkkk"]
+        "palette": { "a": "#a77be0", "A": "#7a4fc0", "w": "#e6d6ff", "W": "#c9b0f5", "k": "#3a3f4b", "K": "#59606e" },
+        "rows": [".....w......", "....wWa.....", "....wWa..a..", "..a.wWAa.wa.", ".wa.wWAa.wA.", ".wAawWAAawA.", ".wAAwWAAAwA.", ".wAAaWAAaAA.", "..AAaWAAAA..", "..AAAAAAAA..", ".kKKKKKKKKk.", "kkkkkkkkkkkk", ".kkkkkkkkkk."]
       }
     },
     {
@@ -135,18 +135,18 @@
       "cost": 25,
       "slot": "wall",
       "sprite": {
-        "palette": { "s": "#a7b3c9", "S": "#6f7b91", "w": "#9b6a45" },
-        "rows": [".sss....", "sSSSs...", "s.wSs...", "..w.s...", ".w......", "w......."]
+        "palette": { "s": "#a7b3c9", "S": "#6f7b91", "l": "#d4dce8", "w": "#9b6a45", "W": "#7a4f30", "k": "#59606e" },
+        "rows": ["......k.......", "..lssssss.....", ".lsSSSSSSs....", "ls...wW..Ss...", "s....wW...s...", "....wW........", "....wW........", "...wW.........", "...wW.........", "..wW..........", "..wW..........", ".wW...........", ".wW..........."]
       }
     },
     {
       "id": "minecart",
       "name": "Mine cart planter",
       "cost": 50,
-      "slot": "floor",
+      "slot": "desk",
       "sprite": {
-        "palette": { "g": "#6dbb5c", "G": "#3f8a45", "m": "#8a8a96", "M": "#5f5f6d", "k": "#3a3f4b" },
-        "rows": ["..g.gG.g....", ".gGgGgGgGg..", "mmmmmmmmmmmm", "mMmmmmmmmmMm", "mMmmmmmmmmMm", ".mmmmmmmmmm.", "..kk....kk.."]
+        "palette": { "g": "#6dbb5c", "G": "#3f8a45", "l": "#9ad98a", "m": "#8a8a96", "M": "#5f5f6d", "n": "#b0b0bc", "k": "#3a3f4b", "K": "#59606e" },
+        "rows": ["...l...l..l.....", "..lgl.lgl.gGl...", ".lgGglgGgGgGgl..", "gGggGgGgGgGggGg.", "nnnnnnnnnnnnnnnn", "mMmmmmmmmmmmmmMm", "mMmmmMmmmmMmmmMm", "mMmmmmmmmmmmmmMm", ".mMmmmmmmmmmmMm.", "..MMMMMMMMMMMM..", "..kk.......kk...", ".kKKk.....kKKk..", "..kk.......kk..."]
       }
     }
   ]

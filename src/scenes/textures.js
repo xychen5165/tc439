@@ -21,6 +21,20 @@ export function replaceCanvasTexture(scene, key, canvas) {
   return key;
 }
 
+/**
+ * Show a different texture on an image and delete the one it showed before, so big
+ * one-off pictures (the room after a decoration moved, the sky changed, ...) don't pile up.
+ * Only the same kind of picture is deleted (same "kind:" prefix, e.g. an old "roomBG:..." when a
+ * new "roomBG:..." replaces it); others, like a farm land's backdrop, are kept for next time.
+ */
+export function swapTexture(scene, img, key) {
+  const old = img.texture && img.texture.key;
+  if (old === key) return;
+  img.setTexture(key);
+  const kind = key.split(':')[0] + ':';
+  if (old && old.startsWith(kind) && scene.textures.exists(old)) scene.textures.remove(old);
+}
+
 /** Sprite sheet for a player; frames are named like "sitB0", "sitB1". */
 export function charTexture(scene, player) {
   const key = `char:${player.id}:${hashOf(player.look)}`;

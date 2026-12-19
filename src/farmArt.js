@@ -1,15 +1,16 @@
 // Farm art, from the sketch:
 //  - the farm space: a 3 x 2 grid of six lands (locked ones show a padlock)
-//  - the close-up of one land: planting rows in the middle, a strip on the left kept
-//    clear for the round tool buttons (drawn in HTML on top).
+//  - the close-up of one land: planting rows in the middle, a wooden strip across the top
+//    kept clear for the toolbar (drawn in HTML on top).
 import { rect, px, rng, shade } from './pixel.js';
 
 export const FARM_W = 480;
 export const FARM_H = 288;
 
 export const HUB_TILES = [0, 1, 2, 3, 4, 5].map((i) => ({ x: 22 + (i % 3) * 148, y: 32 + Math.floor(i / 3) * 128, w: 136, h: 110 }));
-export const TOOL_STRIP_W = 58;
-export const PLOT_AREA = { x: 66, y: 14, w: 402, h: 262 };
+/** The wooden strip across the top of a land, kept clear for the toolbar (drawn in HTML). */
+export const TOOL_STRIP_H = 34;
+export const PLOT_AREA = { x: 12, y: TOOL_STRIP_H + 8, w: 456, h: 288 - TOOL_STRIP_H - 16 };
 
 const G = { grass: '#8fcf6a', grassD: '#7dbd5a', grassL: '#a6dd82', dirt: '#d9b98a', dirtD: '#c4a173' };
 
@@ -68,18 +69,46 @@ function grass(ctx, x, y, w, h, seed) {
 }
 
 // ---------------------------------------------------------------- one land, scaled to a rect
-function plotsLand(ctx, z) {
-  rect(ctx, z.x, z.y, z.w, z.h, '#b08257'); // walkways between the rows
-  rect(ctx, z.x, z.y, z.w, 2, '#c39167');
-  const cells = cellAnchors('plots', z);
-  for (let c = 0; c < 6; c++) { // one long soil bed per row, like the sketch
-    const t0 = cells[c].tile, t2 = cells[12 + c].tile;
-    const x = t0.x, w = t0.w, y = t0.y, h = t2.y + t2.h - t0.y;
-    rect(ctx, x, y, w, h, '#7a4f33'); rect(ctx, x, y, w, 1, '#9b6a45');
-    for (let j = y + 4; j < y + h - 2; j += 5) rect(ctx, x + 2, j, w - 4, 1, '#6a4329');
-    rect(ctx, x, y + h - 2, w, 2, '#5a3a24');
+/** Speckle a rect with a few colours (clods, grit, straw...). */
+function speckle(ctx, x, y, w, h, colors, density, seed) {
+  const r = rng(seed);
+  for (let k = 0; k < Math.round(w * h * density); k++) {
+    const c = colors[Math.floor(r() * colors.length)];
+    const xx = x + Math.floor(r() * w), yy = y + Math.floor(r() * h);
+    px(ctx, xx, yy, c);
+    if (r() < 0.35) px(ctx, xx + 1, yy, c); // some clods are 2 px wide
   }
-  cells.forEach((a) => { rect(ctx, a.x - 1, a.y - 2, 3, 2, '#4a2f1c'); }); // seed holes
+}
+
+/** One raised bed of tilled soil: mounded furrows, clods and pebbles, a dark damp edge. */
+function soilBed(ctx, x, y, w, h, seed) {
+  rect(ctx, x - 1, y + 1, w + 2, h + 1, '#4a2e1a'); // the bed's shadow on the path
+  rect(ctx, x, y, w, h, '#6e4529');
+  // furrows: a lit ridge, the soil, then a shadowed trough, over and over
+  for (let j = y + 2; j < y + h - 3; j += 6) {
+    rect(ctx, x + 1, j, w - 2, 1, '#8a5c3a');
+    rect(ctx, x + 1, j + 1, w - 2, 1, '#7a4f31');
+    rect(ctx, x + 1, j + 4, w - 2, 1, '#5a3820');
+  }
+  speckle(ctx, x + 1, y + 1, w - 2, h - 3, ['#8f6342', '#5a3820', '#4f311c', '#9a8672', '#7d5233'], 0.05, seed);
+  rect(ctx, x, y, w, 1, '#94663f'); // sunlit top edge
+  rect(ctx, x, y, 1, h, '#7d5233'); rect(ctx, x + w - 1, y, 1, h, '#55361f'); // rounded sides
+  rect(ctx, x, y + h - 2, w, 2, '#4f321d'); // damp front edge
+}
+
+function plotsLand(ctx, z) {
+  // packed-dirt paths with bits of straw between the beds
+  rect(ctx, z.x, z.y, z.w, z.h, '#c29a68');
+  speckle(ctx, z.x, z.y, z.w, z.h, ['#b08654', '#d2ad7a', '#a77e4f', '#e2c48a'], 0.03, 'path' + z.x + z.y);
+  const sr = rng('straw' + z.x);
+  for (let k = 0; k < Math.round(z.w * z.h / 900); k++) rect(ctx, z.x + Math.floor(sr() * z.w), z.y + Math.floor(sr() * z.h), 3, 1, '#e8cf8a');
+  rect(ctx, z.x, z.y, z.w, 2, '#d4ae7b');
+  const cells = cellAnchors('plots', z);
+  for (let c = 0; c < 6; c++) { // one long raised bed per row, like the sketch
+    const t0 = cells[c].tile, t2 = cells[12 + c].tile;
+    soilBed(ctx, t0.x, t0.y, t0.w, t2.y + t2.h - t0.y, 'bed' + c + z.x);
+  }
+  cells.forEach((a) => { rect(ctx, a.x - 2, a.y - 2, 5, 2, '#3f2716'); px(ctx, a.x - 2, a.y - 3, '#8a5c3a'); px(ctx, a.x + 2, a.y - 3, '#8a5c3a'); }); // planting holes
 }
 
 function pondLand(ctx, z) {
@@ -237,12 +266,12 @@ export function drawHub(ctx, lands) {
   });
 }
 
-/** The close-up of one land, with the strip on the left for the tool buttons. */
+/** The close-up of one land, with the wooden strip across the top for the toolbar. */
 export function drawPlotBG(ctx, layout) {
   grass(ctx, 0, 0, FARM_W, FARM_H, 'plot');
-  rect(ctx, 0, 0, TOOL_STRIP_W, FARM_H, '#a8774e');
-  for (let j = 0; j < FARM_H; j += 12) rect(ctx, 0, j, TOOL_STRIP_W, 1, '#93663f');
-  rect(ctx, TOOL_STRIP_W - 3, 0, 3, FARM_H, '#7d5535');
+  rect(ctx, 0, 0, FARM_W, TOOL_STRIP_H, '#a8774e');
+  for (let i = 0; i < FARM_W; i += 24) rect(ctx, i, 0, 1, TOOL_STRIP_H, '#93663f'); // planks
+  rect(ctx, 0, TOOL_STRIP_H - 3, FARM_W, 3, '#7d5535');
   const z = PLOT_AREA;
   rect(ctx, z.x - 4, z.y - 4, z.w + 8, z.h + 8, '#7d5535');
   drawLand(ctx, layout, z);

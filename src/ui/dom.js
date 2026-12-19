@@ -22,10 +22,21 @@ export function showScreen(id) {
 
 export function closePop() { $('#pop').hidden = true; }
 
+// Pressing anywhere outside the small card closes it, like its ×. (Caught before anything else
+// sees the press, so clicking another thing on the map closes this card and opens that one. A
+// yes / no question or a "Go?" box asked from the card doesn't count as outside.)
+document.addEventListener('pointerdown', (e) => {
+  const p = $('#pop');
+  if (!p || p.hidden || p.contains(e.target)) return;
+  if (e.target.closest && e.target.closest('#confirm, .center-note')) return;
+  closePop();
+}, true);
+
 /** Show a small card near a point on screen (client coordinates). */
 export function openPop(x, y, ...content) {
   const p = $('#pop');
   p.innerHTML = '';
+  p.classList.remove('small'); // (a small card adds it back after opening)
   const close = el('button', { class: 'close', title: 'Close' }, '×');
   close.onclick = closePop;
   p.append(close, ...content);
@@ -60,4 +71,26 @@ export function canvasFrom(src, w, h) {
 // floating over the game would also "click" the farm underneath it. Stop that.
 export function shieldFromGame(node) {
   ['mousedown', 'mouseup', 'pointerdown', 'pointerup', 'touchstart', 'touchend'].forEach((t) => node.addEventListener(t, (e) => e.stopPropagation()));
+}
+
+/**
+ * A yes / no question that sits on top of everything (even an open modal).
+ * Resolves to true for yes. Used before anything that can't be undone, like buying.
+ */
+export function confirmBox({ title, body = '', yes = 'Yes', no = 'No', icon = null }) {
+  return new Promise((resolve) => {
+    const box = $('#confirm');
+    box.innerHTML = '';
+    const done = (v) => { box.hidden = true; document.removeEventListener('keydown', onKey, true); resolve(v); };
+    const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); done(false); } };
+    const yb = el('button', { class: 'btn primary' }, yes);
+    const nb = el('button', { class: 'btn' }, no);
+    yb.onclick = () => done(true);
+    nb.onclick = () => done(false);
+    box.append(el('div', { class: 'panel confirm' }, icon || '', el('h3', {}, title), body ? el('p', {}, body) : '', el('div', { class: 'row center' }, nb, yb)));
+    box.onclick = (e) => { if (e.target === box) done(false); };
+    box.hidden = false;
+    document.addEventListener('keydown', onKey, true);
+    yb.focus();
+  });
 }

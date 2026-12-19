@@ -3,9 +3,9 @@ import { FARM_W, FARM_H, HUB_TILES, PLOT_AREA, cellAnchors, drawHub, drawPlotBG,
 import { makeCanvas, rect } from '../pixel.js';
 import { state, today, onChange, SLOTS } from '../state.js';
 import { getPack, getItemDef } from '../packs.js';
-import { choresFor, isReady, settle, usable, capacity, dueCount } from '../farm.js';
+import { choresFor, isReady, settle, usable, capacity, harvestBonus } from '../farm.js';
 import { bus, setLabels } from '../bus.js';
-import { replaceCanvasTexture, spriteTexture, canvasTexture, hashOf } from './textures.js';
+import { replaceCanvasTexture, spriteTexture, canvasTexture, swapTexture, hashOf } from './textures.js';
 import { escapeHtml } from './OfficeScene.js';
 
 const WEED = { palette: { g: '#4f9a44', G: '#2f6a30', y: '#f2cf4a' }, rows: ['.g...g.', 'gGg.gGg', '.gGgGg.', 'y.gGg.g', '.gGGGg.'] };
@@ -48,22 +48,45 @@ export default class FarmScene extends Phaser.Scene {
       return c;
     });
     spriteTexture(this, 'weed', WEED);
+    this.placing = null; // { slotIdx, name } while you choose where to plant something
     this.build();
     this.unsub = onChange(() => { if (this.sys.isActive()) this.build(); });
-    this.events.once('shutdown', () => { this.unsub && this.unsub(); setLabels([]); });
+    const offPlacing = bus.on('farm:placing', (d) => { this.placing = d; this.sig = null; if (this.sys.isActive()) this.build(); });
+    const offCared = bus.on('farm:cared', (uids) => this.cared(uids));
+    this.events.once('shutdown', () => { this.unsub && this.unsub(); offPlacing(); offCared(); setLabels([]); });
   }
 
   owner() { return state.players[this.ownerId]; }
 
+  /** Chores just done on these items: a little sparkle and a ✓ floats up from each one. */
+  cared(uids) {
+    if (!this.sys.isActive() || !this.itemPos) return;
+    (uids || []).forEach((uid, i) => {
+      const at = this.itemPos[uid];
+      if (!at) return;
+      const t = this.add.text(at.x, at.y - 30, '✓', { fontFamily: 'Nunito, sans-serif', fontSize: '16px', fontStyle: '800', color: '#3f9a44', stroke: '#ffffff', strokeThickness: 3 }).setOrigin(0.5).setDepth(50).setAlpha(0);
+      this.tweens.add({ targets: t, alpha: 1, y: at.y - 50, delay: i * 120, duration: 500, hold: 400, yoyo: false, onComplete: () => this.tweens.add({ targets: t, alpha: 0, duration: 300, onComplete: () => t.destroy() }) });
+      for (let k = 0; k < 6; k++) {
+        const s = this.add.rectangle(at.x + (Math.random() - 0.5) * 30, at.y - 10 - Math.random() * 20, 2, 2, 0xfff6a0).setDepth(49);
+        this.tweens.add({ targets: s, y: s.y - 14, alpha: 0, delay: i * 120 + k * 40, duration: 600, onComplete: () => s.destroy() });
+      }
+    });
+  }
+
   clear() {
     this.objs.forEach((o) => { this.tweens.killTweensOf(o); o.destroy(); });
     this.objs = [];
+    this.itemPos = {}; // where each item is on the land (for the chore sparkles)
   }
 
   build() {
     const owner = this.owner();
     if (!owner) return;
     settle(owner);
+    // after a save, rebuild only if something this farm shows changed (not for every save in the game)
+    const sig = hashOf([state.meId, this.slotIdx, owner.name, owner.farm, today()]);
+    if (sig === this.sig && this.objs.length) return;
+    this.sig = sig;
     this.clear();
     if (this.slotIdx !== null && usable(owner.farm.slots[this.slotIdx])) this.buildPlot(owner);
     else this.buildHub(owner);
@@ -83,7 +106,7 @@ export default class FarmScene extends Phaser.Scene {
       drawHub(c.getContext('2d'), lands);
       replaceCanvasTexture(this, key, c);
     }
-    this.bg.setTexture(key);
+    swapTexture(this, this.bg, key);
     const labels = [{ x: FARM_W / 2, y: 13, html: `${escapeHtml(owner.name)}'s farm space`, cls: 'name farm-owner' }];
 
     owner.farm.slots.forEach((slot, i) => {
@@ -123,10 +146,8 @@ export default class FarmScene extends Phaser.Scene {
         if (gray) img.setAlpha(0.85);
         this.objs.push(img);
       });
-      const due = isMine ? dueCount(slot) : 0;
-      if (due) labels.push({ x: t.x + t.w - 4, y: t.y + 2, html: `🧺 ${due}`, cls: 'zone-due' });
     });
-    if (owner.farm.shield > 0 && isMine) labels.push({ x: FARM_W - 60, y: 13, html: '🍀 Lucky Charm active', cls: 'zone-hint' });
+    if (owner.farm.shield > 0 && isMine) labels.push({ x: FARM_W - 60, y: 13, html: '🛡️ Shield up', cls: 'zone-hint' });
     setLabels(labels, FARM_W, FARM_H);
   }
 
@@ -145,12 +166,11 @@ export default class FarmScene extends Phaser.Scene {
     }
     this.bg.setTexture(key);
     const day = today();
-    const title = SLOTS[zi].packId ? SLOTS[zi].name : pack.name;
-    const labels = [{ x: z.x + z.w / 2, y: z.y + 14, html: `${escapeHtml(owner.name)}'s ${escapeHtml(title.toLowerCase())}`, cls: 'name farm-owner' }];
+    const labels = []; // (whose land it is shows in the toolbar across the top, see renderFarmTools)
     const anchors = cellAnchors(pack.layout, z);
 
     // zone-wide chores show as overlays: tall grass, murky water, rubble, dry soil
-    const zoneDue = Object.entries(pack.chores).filter(([, c]) => c.scope === 'zone').some(([cid, c]) => {
+    const zoneDue = Object.entries(pack.chores).filter(([, c]) => c.scope === 'zone' && !c.optional).some(([cid, c]) => {
       const last = slot.lastDone[cid] ?? Math.min(...slot.items.map((i) => i.bornDay), day);
       return slot.items.length && day - last >= c.every;
     });
@@ -184,9 +204,30 @@ export default class FarmScene extends Phaser.Scene {
         else if (isMine) bus.emit('farm:cell', { slotIdx: zi, cell });
       });
       this.objs.push(hit, hl);
+      // choosing where to plant: the free spots glow and pulse
+      if (!item && isMine && this.placing && this.placing.slotIdx === zi) {
+        const glow = this.add.rectangle(hx + 1, hy + 1, hw - 2, hh - 2, 0xfff6c8, 0.25).setOrigin(0).setStrokeStyle(2, 0xf2cf4a, 1).setDepth(4);
+        this.tweens.add({ targets: glow, alpha: 0.45, duration: 500, yoyo: true, repeat: -1 });
+        this.objs.push(glow);
+      }
+      if (item) this.itemPos[item.uid] = { x: a.x, y: a.y };
       if (!item || !def) return;
 
       const chores = choresFor(slot, item, day);
+      // fresh compost on this plant: its soil looks dark and crumbly, with bits of green
+      if (!item.dead && harvestBonus(slot, item, day) > 0) {
+        const t = a.tile || { x: a.x - 16, y: a.y - 12, w: 32, h: 14 };
+        const k = `rich:${t.w}x${t.h}`;
+        canvasTexture(this, k, () => {
+          const c = makeCanvas(t.w, t.h); const ctx = c.getContext('2d');
+          ctx.globalAlpha = 0.35; rect(ctx, 1, 1, t.w - 2, t.h - 3, '#2a1a0e'); ctx.globalAlpha = 1;
+          for (let i = 0; i < Math.round(t.w * t.h / 30); i++) {
+            rect(ctx, 2 + ((i * 37) % Math.max(1, t.w - 4)), 2 + ((i * 53) % Math.max(1, t.h - 6)), 2, 1, i % 5 === 0 ? '#6b8f3a' : i % 2 ? '#3a2414' : '#4a3020');
+          }
+          return c;
+        });
+        this.objs.push(this.add.image(t.x, t.y, k).setOrigin(0).setDepth(1));
+      }
       if (a.tile && !item.dead && chores.filter((c) => c.def.scope === 'item').every((c) => !c.due)) {
         this.objs.push(this.add.rectangle(a.tile.x + 1, a.tile.y + 1, a.tile.w - 2, a.tile.h - 3, 0x3a2416, 0.28).setOrigin(0).setDepth(1)); // watered soil looks darker
       }
@@ -212,7 +253,7 @@ export default class FarmScene extends Phaser.Scene {
       if (item.dead) icon = null;
       else if (ready) icon = def.harvest.icon ? spriteTexture(this, `hicon:${slot.packId}:${def.id}`, def.harvest.icon) : null;
       else {
-        const due = chores.find((c) => c.due);
+        const due = chores.find((c) => c.due && !c.optional); // (compost is never needed, so no bubble for it)
         if (due) icon = due.id === '_weeds' ? 'weed' : spriteTexture(this, `cicon:${slot.packId}:${due.id}`, pack.chores[due.id].icon);
       }
       if (icon && isMine) {
@@ -227,7 +268,7 @@ export default class FarmScene extends Phaser.Scene {
         this.objs.push(this.add.image(a.x + 10, a.y - img.height * 2 - 6, icon).setOrigin(0.5).setDepth(51));
       }
     });
-    if (isMine && !slot.items.length) labels.push({ x: z.x + z.w / 2, y: z.y + z.h / 2, html: 'Open the 🛒 catalog on the left, or click a spot, to buy your first one', cls: 'zone-hint' });
+    if (isMine && !slot.items.length) labels.push({ x: z.x + z.w / 2, y: z.y + z.h / 2, html: 'Open 🛒 Seeds at the top, or click a spot, to plant your first one', cls: 'zone-hint' });
     setLabels(labels, FARM_W, FARM_H);
   }
 }

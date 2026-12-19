@@ -3,86 +3,96 @@
   "name": "Desk Basics",
   "version": 1,
   "author": "Room 439",
-  "description": "Starter cubicle decorations. Decoration-only packs like this one have no farm items.",
+  "description": "Everyday cubicle decorations. Decoration-only packs like this one have no farm items.",
   "decorations": [
     {
       "id": "mug",
       "name": "Coffee mug",
-      "cost": 0,
+      "cost": 8,
       "slot": "desk",
       "sprite": {
-        "palette": { "m": "#f4efe4", "M": "#d6cfc0", "c": "#6b4129", "r": "#e2574c", "s": "#dcdcdc" },
-        "rows": ["..s.s..", ".s.s...", "mmmmm..", "mcccmmm", "mrrrm.m", "mmmmmmm", "mmmmm..", ".MMM..."]
+        "palette": { "v": "#dfe7ec", "w": "#f4efe4", "W": "#d8d0c2", "s": "#ffffff", "c": "#6b4129", "C": "#a0704a", "r": "#e2574c" },
+        "rows": ["..v...v.....", "...v...v....", "..v...v.....", "wwwwwwwww...", "wCcccccCw...", "swwwwwwwWww.", "swrwrwwwW..w", "swrrrwwwW..w", "swwrwwwwW.w.", "swwwwwwwWw..", "swwwwwwwW...", ".WWWWWWW...."]
       }
     },
     {
       "id": "photo",
       "name": "Photo frame",
-      "cost": 0,
+      "cost": 10,
       "slot": "desk",
       "sprite": {
-        "palette": { "f": "#9b6a45", "s": "#8fd3ff", "g": "#6dbb5c", "y": "#f5cf3f" },
-        "rows": ["ffffffff", "fssssysf", "fssssssf", "fsgsssgf", "fgggsggf", "ffffffff", "...ff..."]
+        "palette": { "f": "#9b6a45", "F": "#7a4f30", "s": "#9fd6f2", "S": "#cdeefc", "g": "#6dbb5c", "G": "#4f9a45", "y": "#f5cf3f" },
+        "rows": ["ffffffffffff", "fSSsssssyysF", "fSssssssyysF", "fsssssGgsssF", "fsssGGggGssF", "fsGGgggggGsF", "fGgggGgggggF", "fgggggggGggF", "FFFFFFFFFFFF", "...F....F..."]
       }
     },
     {
       "id": "duck",
       "name": "Rubber duck (debugger)",
-      "cost": 5,
+      "cost": 12,
       "slot": "desk",
       "sprite": {
-        "palette": { "y": "#f5d75a", "Y": "#d9b23a", "o": "#f29c38", "k": "#2c2230" },
-        "rows": ["..yyy...", ".yykyo..", ".yyyyoo.", "..yy....", "yyyyyyy.", "yYyyyyyy", ".YYYYYY."]
+        "palette": { "y": "#f5d75a", "Y": "#d9b23a", "l": "#fbe99a", "o": "#f29c38", "O": "#d0752a", "k": "#2c2230" },
+        "rows": ["...yyyy.....", "..ylyyyy....", "..yykyyyy...", "ooOyyyyy....", ".oyyyyyy...y", "...yyyyyyyyy", "..yyyyyyyyyY", ".yyyyYyyyyyY", ".yyyYYYyyyYY", ".yyyyyyyyyY.", "..YYYYYYYY.."]
       }
     },
     {
       "id": "lamp",
       "name": "Desk lamp",
+      "cost": 18,
+      "slot": "desk",
+      "sprite": {
+        "palette": { "l": "#4fa3a0", "L": "#2f7a77", "h": "#7fc8c4", "y": "#fff3b0", "g": "#fff8d6", "k": "#3a3f4b", "K": "#59606e" },
+        "rows": ["....llll......", "...lhhlll.....", "..lhllllllk...", ".lLLllllllLk..", "LLLLLLLLLL..k.", "..yyyyyy....k.", "...gggg.....k.", "...........k..", "..........k...", ".........k....", "........k.....", ".......K......", ".......k......", ".......k......", "......kkk.....", ".....kKKKKk...", "....kkkkkkkk.."]
+      }
+    },
+    {
+      "id": "succulent",
+      "name": "Succulent",
       "cost": 10,
       "slot": "desk",
       "sprite": {
-        "palette": { "l": "#4fa3a0", "L": "#2f7a77", "y": "#fff3b0", "k": "#3a3f4b" },
-        "rows": ["..llll..", ".llllll.", "LLLLLLLL", "..yyyy..", "...k....", "...k....", "...k....", ".kkkkk.."]
+        "palette": { "g": "#7cc576", "G": "#4f9a45", "l": "#a8e39a", "p": "#e9e3d6", "P": "#bfb7a6", "s": "#7a5a44" },
+        "rows": [".....l......", "....lgl.....", "..l.gGg.l...", "..gglGlgg...", ".lgGgGgGgl..", ".gGglGlgGg..", "..ssssssss..", ".pppppppppp.", ".pPppppppPp.", "..pppppppp..", "..pPppppPp..", "...PPPPPP..."]
       }
     },
     {
       "id": "sticky",
       "name": "Sticky notes",
-      "cost": 0,
+      "cost": 6,
       "slot": "wall",
       "sprite": {
-        "palette": { "y": "#f5e27a", "p": "#f6a6c1", "b": "#9fd3f0", "k": "#59606e" },
-        "rows": ["yyyy.pppp", "ykky.pkkp", "yyyy.pppp", "ykyy.ppkp", "yyyy.pppp", "..bbbb...", "..bkkb...", "..bbbb..."]
+        "palette": { "y": "#f5e27a", "Y": "#d9c25a", "p": "#f6a6c1", "P": "#d985a3", "b": "#9fd3f0", "B": "#76b3d6", "k": "#59606e" },
+        "rows": ["yyyyyy..pppppp", "ykkkky..pkkkpp", "yyyyyy..pppppp", "ykkyky..pkkkkp", "yyyyyy..pppppp", "YYYYYY..PPPPPP", "...bbbbbb.....", "...bkkkkb.....", "...bbbbbb.....", "...bkkbkb.....", "...bbbbbb.....", "...BBBBBB....."]
       }
     },
     {
-      "id": "poster",
-      "name": "\"439\" pennant",
-      "cost": 10,
+      "id": "calendar",
+      "name": "Wall calendar",
+      "cost": 8,
       "slot": "wall",
       "sprite": {
-        "palette": { "r": "#c4553d", "w": "#f4efe4" },
-        "rows": ["rrrrrrrrrrr", "rwrwwwrwwwr", "rwrwrrwrwrr", "rwwwwwwwwr.", "rrrwrrwrwr.", "rrrwwwwwr..", "rrrrrrrr...", "rrrrr......"]
+        "palette": { "w": "#fbfbf8", "g": "#d8d3c8", "r": "#e2574c", "k": "#59606e", "K": "#2c2230", "y": "#f5cf3f" },
+        "rows": ["..K......K....", "rrrKrrrrrrKrrr", "rrrrrrrrrrrrrr", "wwwwwwwwwwwwww", "wkwkwkwkwkwkww", "wwwwwwwwwwwwww", "wkwkwkwkwkwkww", "wwwwwwwwwwwwww", "wkwkwyykwkwkww", "wwwwwyywwwwwww", "wkwkwkwkwkwkww", "wwwwwwwwwwwwww", "wkwkwkwwwwwwww", "gggggggggggggg"]
       }
     },
     {
       "id": "rug",
       "name": "Round rug",
-      "cost": 0,
+      "cost": 15,
       "slot": "floor",
       "sprite": {
-        "palette": { "a": "#e581b4", "b": "#f4efe4", "c": "#7a62c9" },
-        "rows": ["...aaaaaa...", ".aabbbbbbaa.", "aabbccccbbaa", "aabbccccbbaa", ".aabbbbbbaa.", "...aaaaaa..."]
+        "palette": { "a": "#e581b4", "A": "#c4669a", "b": "#f4efe4", "c": "#7a62c9", "C": "#5b47a3" },
+        "rows": [".......aaaaaaaaaa.......", "....aaaabbbbbbbbaaaa....", "..aaabbbbccccccbbbbaaa..", ".aabbbcccCCCCCCcccbbbaa.", "aabbbccCCbbbbbbCCccbbbaa", ".aabbbcccCCCCCCcccbbbaa.", "..aaabbbbccccccbbbbaaa..", "....AaaabbbbbbbbaaaA....", ".......AAAAAAAAAA......."]
       }
     },
     {
       "id": "beanbag",
-      "name": "Bean bag",
-      "cost": 20,
-      "slot": "floor",
+      "name": "Mini bean bag",
+      "cost": 25,
+      "slot": "desk",
       "sprite": {
-        "palette": { "b": "#4f86d9", "B": "#355fa3", "l": "#7fa8ea" },
-        "rows": ["...bbbbb....", "..blbbbbbb..", ".blbbbbbbbb.", "bbbbbBbbbbbb", "bbbbBBBbbbbb", "BbbbbbbbbbbB", ".BBBBBBBBBB."]
+        "palette": { "b": "#4f86d9", "B": "#355fa3", "l": "#8fb3ee", "d": "#2a4a80" },
+        "rows": ["......bbbbbbb.......", "....bblllbbbbbb.....", "...blllbbbbbbbbb....", "..bllbbbbbbbbbbbb...", ".bllbbbbbbbbbbbbbb..", ".blbbbbbbBBBbbbbbbb.", "bbbbbbbBBBBBBbbbbbbb", "bbbbbbBBBBBBBBbbbbbB", "bbbbbbbBBBBBBbbbbbbB", "Bbbbbbbbbbbbbbbbbbbb", "BBbbbbbbbbbbbbbbbbBB", ".BBBbbbbbbbbbbbbBBB.", "..BBBBBBBBBBBBBBBB..", "....dddddddddddd...."]
       }
     }
   ]

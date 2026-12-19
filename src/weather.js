@@ -1,5 +1,10 @@
 // Live weather for the TV behind Ashley's desk, from Open-Meteo (free, no key or account).
-// The city is chosen in Settings and saved as { name, lat, lon, unit }.
+// The TV is built in: it always shows the weather where Room 439 is. To move it, change
+// OFFICE_WEATHER below (latitude and longitude, and F or C).
+import { state } from './state.js';
+
+export const OFFICE_WEATHER ={ name: 'Madison, WI', lat: 43.0731, lon: -89.4012, unit: 'F' };
+
 let current = null;
 let timer = null;
 
@@ -16,18 +21,14 @@ function kindOf(code) {
   return 'cloudy';
 }
 
-export const weatherNow = () => current;
-
-/** Look a city up by name. Returns { name, lat, lon } or null. */
-export async function findCity(query) {
-  const url = `https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name=${encodeURIComponent(query)}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error('The weather service did not answer. Try again in a minute.');
-  const data = await res.json();
-  const r = data.results && data.results[0];
-  if (!r) return null;
-  return { name: [r.name, r.admin1, r.country_code].filter(Boolean).join(', '), lat: r.latitude, lon: r.longitude };
-}
+/**
+ * The weather right now. Testing: Settings → Testing → Weather can pretend it's another kind
+ * (state.settings.weatherOverride); the temperature and forecast stay the real ones.
+ */
+export const weatherNow = () => {
+  const fake = state.settings && state.settings.weatherOverride;
+  return fake && current ? { ...current, kind: fake } : current;
+};
 
 export const KIND_LABEL = {
   clear: ['☀️', 'Clear'], partly: ['⛅', 'Partly cloudy'], cloudy: ['☁️', 'Cloudy'], fog: ['🌫️', 'Foggy'],
@@ -64,8 +65,8 @@ async function load(loc) {
   };
 }
 
-/** Start (or restart) checking the weather every 15 minutes. Pass null to switch it off. */
-export function watchWeather(loc) {
+/** Start (or restart) checking the weather every 15 minutes. */
+export function watchWeather(loc = OFFICE_WEATHER) {
   if (timer) clearInterval(timer);
   timer = null;
   current = null;

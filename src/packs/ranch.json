@@ -34,14 +34,14 @@
       "id": "chicken",
       "name": "Chicken",
       "cost": 40,
-      "growDays": 2,
+      "growDays": 3,
       "motion": "wander",
       "chores": ["feed", "mow"],
       "harvest": {
         "mode": "repeat",
         "every": 1,
         "name": "egg",
-        "sell": 12,
+        "sell": 4,
         "icon": {
           "palette": { "e": "#f7efdf", "E": "#e0d2b6" },
           "rows": [".ee.", "eeee", "eeeE", "eeEE", ".EE."]
@@ -64,14 +64,14 @@
       "id": "sheep",
       "name": "Sheep",
       "cost": 90,
-      "growDays": 3,
+      "growDays": 5,
       "motion": "wander",
       "chores": ["feed", "mow"],
       "harvest": {
         "mode": "repeat",
         "every": 3,
         "name": "wool",
-        "sell": 60,
+        "sell": 15,
         "icon": {
           "palette": { "w": "#f2efe8", "W": "#d6d1c6" },
           "rows": [".www.", "wWwww", "wwWww", "wwwWw", ".www."]
@@ -94,14 +94,14 @@
       "id": "cow",
       "name": "Cow",
       "cost": 150,
-      "growDays": 4,
+      "growDays": 6,
       "motion": "wander",
       "chores": ["feed", "mow"],
       "harvest": {
         "mode": "repeat",
         "every": 2,
         "name": "milk",
-        "sell": 75,
+        "sell": 12,
         "icon": {
           "palette": { "g": "#cfe6f2", "w": "#f7f4ee", "b": "#4f86d9" },
           "rows": [".bb.", ".gg.", "gwwg", "gwwg", "gbbg", "gwwg", "gggg"]
@@ -128,8 +128,8 @@
       "cost": 40,
       "slot": "desk",
       "sprite": {
-        "palette": { "w": "#f7f4ee", "k": "#3a3036", "p": "#f3a3a8" },
-        "rows": ["k......k", "kwwwwwwk", ".wkwwkw.", ".wwwwww.", ".wpppppw", "wwwkkwww", "wkkwwwkw", ".ww..ww."]
+        "palette": { "w": "#f7f4ee", "W": "#d8d2c8", "k": "#3a3036", "p": "#f3a3a8", "P": "#d9838a", "h": "#c9b27a" },
+        "rows": ["..h.......h...", "kkwwwwwwwwwkk.", "..wkkwwwwwww..", "..wwkwwwkwww..", "..wppppppppw..", "..wpPppppPpw..", "...pppppppp...", "..wwwwwwwwww..", ".wwwkkwwwwkww.", ".wwkkkwwwwkkw.", ".wwwkwwwwwwww.", ".WWWWWWWWWWWW.", "..kk......kk.."]
       }
     },
     {
@@ -138,18 +138,18 @@
       "cost": 20,
       "slot": "wall",
       "sprite": {
-        "palette": { "s": "#a7b3c9", "S": "#6f7b91" },
-        "rows": ["ss....ss", "sS....Ss", "sS....Ss", "sS....Ss", ".sS..Ss.", "..ssss.."]
+        "palette": { "s": "#a7b3c9", "S": "#6f7b91", "l": "#d4dce8", "k": "#59606e", "n": "#8a6a4a" },
+        "rows": [".....nn.....", ".....nn.....", "ls........sS", "lsk......ksS", "ls........sS", "lsk......ksS", "ls........sS", ".lsk....ksS.", ".lss....ssS.", "..lssssssS..", "...SSSSSS..."]
       }
     },
     {
       "id": "haybale",
-      "name": "Hay bale seat",
+      "name": "Mini hay bale",
       "cost": 30,
-      "slot": "floor",
+      "slot": "desk",
       "sprite": {
-        "palette": { "y": "#e8c86a", "Y": "#c9a443", "b": "#9b6a45" },
-        "rows": [".yyyyyyyyyy.", "yYyyyYyyyYyy", "yyyyyyyyyyyy", "bbbbbbbbbbbb", "yyYyyyyYyyyy", "yyyyYyyyyyYy", "yYyyyyyYyyyy", ".YYYYYYYYYY."]
+        "palette": { "y": "#e8c86a", "Y": "#c9a443", "l": "#f5dd94", "b": "#9b6a45", "B": "#7a4f30" },
+        "rows": [".llllllllllllllll.", "lylyyylyyyylyyylyY", "yyyYyyyyYyyyyyYyyY", "bbbbbbbbbbbbbbbbbB", "yyYyyyyyYyyyyYyyyY", "yyyyyYyyyyyyyyyyYY", "yYyyyyyyyYyyyyyyyY", "bbbbbbbbbbbbbbbbbB", "yyyyYyyyyyyYyyyyyY", "yyYyyyyyyyyyyyYyyY", ".YYYYYYYYYYYYYYYY."]
       }
     }
   ]

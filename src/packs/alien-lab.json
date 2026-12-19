@@ -35,12 +35,12 @@
       "id": "glow-sprout",
       "name": "Glow sprout",
       "cost": 40,
-      "growDays": 2,
+      "growDays": 4,
       "chores": ["calibrate", "recharge"],
       "harvest": {
         "mode": "once",
         "name": "glow sprout",
-        "sell": 95,
+        "sell": 60,
         "icon": {
           "palette": { "g": "#7fe0b0", "G": "#3fa7a0" },
           "rows": [".g.g.", "gGgGg", "..G..", "..G.."]
@@ -63,13 +63,13 @@
       "id": "space-jelly",
       "name": "Space jelly",
       "cost": 120,
-      "growDays": 4,
+      "growDays": 5,
       "chores": ["calibrate", "recharge"],
       "harvest": {
         "mode": "repeat",
-        "every": 2,
+        "every": 3,
         "name": "jelly drops",
-        "sell": 70,
+        "sell": 18,
         "icon": {
           "palette": { "j": "#c58cf2", "J": "#8b5bb8" },
           "rows": [".jjj.", "jjJjj", "j.j.j"]
@@ -92,13 +92,13 @@
       "id": "star-crystal",
       "name": "Star crystal",
       "cost": 220,
-      "growDays": 5,
+      "growDays": 10,
       "chores": ["calibrate", "recharge"],
       "motion": "none",
       "harvest": {
         "mode": "once",
         "name": "star crystal",
-        "sell": 520,
+        "sell": 300,
         "icon": {
           "palette": { "c": "#8fd8ff", "C": "#4f86d9", "w": "#ffffff" },
           "rows": ["..c..", ".cwc.", "cCcCc", ".cCc.", "..c.."]
@@ -125,8 +125,8 @@
       "cost": 35,
       "slot": "desk",
       "sprite": {
-        "palette": { "g": "#9aa4ad", "G": "#6f7787", "d": "#8fd8ff", "y": "#f2cf4a" },
-        "rows": ["...ddd...", "..ddddd..", ".ggggggg.", "gGyGyGyGg", ".ggggggg."]
+        "palette": { "g": "#9aa4ad", "G": "#6f7787", "l": "#c8d0d8", "d": "#8fd8ff", "a": "#7fe0b0", "k": "#1a2a3a", "y": "#f2cf4a" },
+        "rows": [".....dddd.....", "....daaaad....", "...daakkaad...", "..llllllllll..", ".gggggggggggg.", "gGyGGyGGyGGyGg", ".gggggggggggg.", "...GGGGGGGG..."]
       }
     },
     {
@@ -135,8 +135,8 @@
       "cost": 30,
       "slot": "wall",
       "sprite": {
-        "palette": { "k": "#1a2a3a", "g": "#7fe0b0", "w": "#ffffff" },
-        "rows": ["kkkkkkkk", "kwkkkkwk", "kkggggkk", "kgkggkgk", "kggggggk", "kkggggkk", "kkkgkkkk", "kwkkkkkk", "kkkkkkkk"]
+        "palette": { "k": "#1a2a3a", "g": "#7fe0b0", "G": "#4fbf8a", "w": "#ffffff", "y": "#f2cf4a", "b": "#0b1118" },
+        "rows": ["kkkkkkkkkkkkkk", "kwkkkkkkkkkwkk", "kkkkkggggkkkkk", "kkkkggggggkkkk", "kkkggggggggkkk", "kkgbbggggbbgkk", "kkgbbbggbbbgkk", "kkkggggggggkkk", "kkkkggGGggkkkk", "kkkkkggggkkkkk", "kkkkkkggkkkkkk", "kwkkkkkkkkkkwk", "kkkkkkkkkkkkkk", "kyyyyyyyyyyyyk", "kykykyykyykyyk", "kyyyyyyyyyyyyk", "kkkkkkkkkkkkkk"]
       }
     }
   ]

@@ -1,0 +1,167 @@
+{
+  "id": "supermarket",
+  "name": "Supermarket",
+  "version": 1,
+  "author": "Room 439",
+  "description": "A corner supermarket for a wildcard land. Restock every stand every day and mop the floor every couple of days. Stands keep selling.",
+  "catalogName": "Store fixtures catalog",
+  "layout": "shop",
+  "lossText": "closed down for good",
+  "spellChance": 0.15,
+  "chores": {
+    "stock": {
+      "label": "Restock the shelves",
+      "every": 1,
+      "dieAfter": 3,
+      "scope": "item",
+      "icon": {
+        "palette": { "t": "#c9a07a", "T": "#9b6a45" },
+        "rows": ["tttttt", "tTTTTt", "tttttt", "tTttTt", "tttttt"]
+      }
+    },
+    "mop": {
+      "label": "Mop the floor",
+      "every": 2,
+      "dieAfter": 5,
+      "scope": "zone",
+      "icon": {
+        "palette": { "b": "#4f86d9", "B": "#2f5fa8", "w": "#9fd6f2", "m": "#c9a07a" },
+        "rows": ["...m..", "...m..", "bwwmwb", "bBBBBb", ".bbbb."]
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "fruit-stand",
+      "name": "Fruit stand",
+      "cost": 25,
+      "growDays": 2,
+      "chores": ["stock", "mop"],
+      "motion": "none",
+      "harvest": {
+        "mode": "repeat",
+        "every": 1,
+        "name": "fruit",
+        "sell": 4,
+        "icon": {
+          "palette": { "r": "#e2574c", "g": "#6dbb5c", "R": "#a8302a" },
+          "rows": ["..g..", ".rrr.", "rrrrr", "rrrRr", ".rrr."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "a": "#e2574c", "A": "#f4efe4", "w": "#a8774e", "W": "#7d5535" },
+            "rows": ["aAaAaAaAaA", "AaAaAaAaAa", "W........W", "W........W", "W........W", "w........w", "wwwwwwwwww", "wWwwWwwWww", "wwwwwwwwww", "W........W"]
+          }
+        ],
+        "ready": {
+          "palette": { "a": "#e2574c", "A": "#f4efe4", "w": "#a8774e", "W": "#7d5535", "R": "#c83a32", "o": "#f29c38", "g": "#6dbb5c", "y": "#f2cf4a" },
+          "rows": ["aAaAaAaAaA", "AaAaAaAaAa", "W........W", "W........W", "WRRooggyyW", "wRoogRgyyw", "wwwwwwwwww", "wWwwWwwWww", "wwwwwwwwww", "W........W"]
+        }
+      }
+    },
+    {
+      "id": "cereal-aisle",
+      "name": "Cereal aisle",
+      "cost": 50,
+      "growDays": 3,
+      "chores": ["stock", "mop"],
+      "motion": "none",
+      "harvest": {
+        "mode": "repeat",
+        "every": 2,
+        "name": "cereal boxes",
+        "sell": 9,
+        "icon": {
+          "palette": { "y": "#f2cf4a", "r": "#e2574c", "w": "#f4efe4" },
+          "rows": ["yyyy", "yrry", "ywwy", "yrry", "yyyy"]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "S": "#8c939c" },
+            "rows": ["SSSSSSSSSS", "S........S", "S........S", "SSSSSSSSSS", "S........S", "S........S", "SSSSSSSSSS", "S........S", "S........S", "SSSSSSSSSS"]
+          }
+        ],
+        "ready": {
+          "palette": { "S": "#8c939c", "b": "#4f86d9", "y": "#f2cf4a", "r": "#e2574c", "g": "#6dbb5c" },
+          "rows": ["SSSSSSSSSS", "SbbyyrrggS", "SbbyyrrggS", "SSSSSSSSSS", "SyyrrbbggS", "SyyrrbbggS", "SSSSSSSSSS", "SggbbyyrrS", "SggbbyyrrS", "SSSSSSSSSS"]
+        }
+      }
+    },
+    {
+      "id": "dairy-fridge",
+      "name": "Dairy fridge",
+      "cost": 90,
+      "growDays": 4,
+      "chores": ["stock", "mop"],
+      "motion": "none",
+      "harvest": {
+        "mode": "repeat",
+        "every": 2,
+        "name": "milk",
+        "sell": 13,
+        "icon": {
+          "palette": { "w": "#f4efe4", "b": "#4f86d9", "W": "#d8d0c2" },
+          "rows": [".bb.", "wwww", "wbbw", "wwww", "WWWW"]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "k": "#3a3f4b", "K": "#59606e", "g": "#cfe6f2", "G": "#a9d0e2" },
+            "rows": ["kkkkkkkkkk", "kKKKKKKKKk", "kggggggggk", "kgGggGgggk", "kggggggggk", "kkkkkkkkkk", "kggggggggk", "kgggGggGgk", "kggggggggk", "kkkkkkkkkk"]
+          }
+        ],
+        "ready": {
+          "palette": { "k": "#3a3f4b", "K": "#59606e", "g": "#cfe6f2", "w": "#f4efe4", "b": "#4f86d9" },
+          "rows": ["kkkkkkkkkk", "kKKKKKKKKk", "kgbgbgbgbk", "kgwgwgwgwk", "kgwgwgwgwk", "kkkkkkkkkk", "kgbgbgbgbk", "kgwgwgwgwk", "kgwgwgwgwk", "kkkkkkkkkk"]
+        }
+      }
+    },
+    {
+      "id": "checkout",
+      "name": "Checkout lane",
+      "cost": 170,
+      "growDays": 5,
+      "chores": ["stock", "mop"],
+      "motion": "none",
+      "harvest": {
+        "mode": "repeat",
+        "every": 3,
+        "name": "sales",
+        "sell": 20,
+        "icon": {
+          "palette": { "t": "#c9a07a", "T": "#9b6a45", "g": "#6dbb5c" },
+          "rows": [".g.g.", "ttttt", "tTttt", "ttttt"]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "c": "#d9cbb2", "C": "#a89a80", "k": "#2f3542", "s": "#7fe0b0", "b": "#3a3f4b" },
+            "rows": ["....kkk.....", "....ksk.....", "....kkk.....", "cccccccccccc", "bbbbbbbbbccc", "CCCCCCCCCCCC", "C..........C", "C..........C"]
+          }
+        ],
+        "ready": {
+          "palette": { "c": "#d9cbb2", "C": "#a89a80", "k": "#2f3542", "s": "#7fe0b0", "b": "#3a3f4b", "o": "#f29c38", "y": "#f2cf4a", "g": "#6dbb5c" },
+          "rows": ["....kkk.....", "....ksk.....", "oyg.kkk.....", "cccccccccccc", "bbbbbbbbbccc", "CCCCCCCCCCCC", "C..........C", "C..........C"]
+        }
+      }
+    }
+  ],
+  "decorations": [
+    {
+      "id": "grocery-bag",
+      "name": "Grocery bag",
+      "cost": 15,
+      "slot": "desk",
+      "sprite": {
+        "palette": { "t": "#c9a07a", "T": "#9b6a45", "g": "#6dbb5c", "G": "#3d7a3a", "y": "#f2cf4a", "b": "#4f86d9" },
+        "rows": ["...gG..y....", "..gGg.yyy...", ".tttttttttt.", ".tTttttttTt.", ".tttttttttt.", ".ttTTTTTTtt.", ".tTbbbbbbTt.", ".ttTTTTTTtt.", ".tttttttttt.", ".tTttttttTt.", ".tttttttttt.", "..TTTTTTTT.."]
+      }
+    }
+  ]
+}

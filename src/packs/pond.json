@@ -34,14 +34,14 @@
       "id": "goldfish",
       "name": "Goldfish",
       "cost": 25,
-      "growDays": 2,
+      "growDays": 3,
       "motion": "swim",
       "chores": ["feed", "skim"],
       "harvest": {
         "mode": "repeat",
         "every": 2,
         "name": "baby goldfish",
-        "sell": 20,
+        "sell": 6,
         "icon": {
           "palette": { "o": "#f29c38", "k": "#2c2230" },
           "rows": [".ooo.o", "okoooo", ".ooo.o"]
@@ -64,14 +64,14 @@
       "id": "koi",
       "name": "Koi",
       "cost": 70,
-      "growDays": 4,
+      "growDays": 5,
       "motion": "swim",
       "chores": ["feed", "skim"],
       "harvest": {
         "mode": "repeat",
         "every": 3,
         "name": "koi fry",
-        "sell": 55,
+        "sell": 14,
         "icon": {
           "palette": { "w": "#f7f4ee", "r": "#e2473c", "k": "#2c2230" },
           "rows": [".wrr.w", "kwwrww", ".www.w"]
@@ -94,13 +94,13 @@
       "id": "catfish",
       "name": "Whiskered catfish",
       "cost": 120,
-      "growDays": 5,
+      "growDays": 10,
       "motion": "swim",
       "chores": ["feed", "skim"],
       "harvest": {
         "mode": "once",
         "name": "prize catfish",
-        "sell": 330,
+        "sell": 180,
         "icon": {
           "palette": { "c": "#8a7a66", "l": "#b9a98e", "k": "#2c2230" },
           "rows": [".cccc.c", "ckcccc.", ".llll.c"]
@@ -127,8 +127,8 @@
       "cost": 35,
       "slot": "desk",
       "sprite": {
-        "palette": { "f": "#3a3f4b", "w": "#7fc8e8", "W": "#a8e0f5", "o": "#f29c38", "g": "#6dbb5c", "s": "#e6d29a" },
-        "rows": ["ffffffffffff", "fWwwwwwwwwwf", "fwwwwwwwwgwf", "fwwoowwwwgwf", "fwoowwwwgwwf", "fwwwwwwwgwwf", "fssssssssssf", "ffffffffffff"]
+        "palette": { "f": "#3a3f4b", "F": "#59606e", "w": "#7fc8e8", "W": "#b5e4f7", "o": "#f29c38", "O": "#d0752a", "g": "#6dbb5c", "G": "#3f8a45", "s": "#e6d29a", "S": "#c9b27a", "b": "#ffffff" },
+        "rows": ["ffffffffffffffffff", "fWWWWWWWWWWWWWWWWf", "fWwwwwwwbwwwwwwgwf", "fwwwwwwwwwwwwwgGwf", "fwwoowwwwwwbwwgwwf", "fwoooOowwwwwwwgGwf", "fwwoowwwwwwwwgGwwf", "fwwwwwwwwwwwwGgwwf", "fwwwwwwwgwwwwgwwwf", "fsSssssgGsssssSssf", "fssssssssssssssssf", "FFFFFFFFFFFFFFFFFF", ".f..............f."]
       }
     },
     {
@@ -137,8 +137,8 @@
       "cost": 20,
       "slot": "wall",
       "sprite": {
-        "palette": { "p": "#f4efe4", "b": "#7fc8e8", "o": "#f29c38", "k": "#2c2230", "r": "#e2574c" },
-        "rows": ["pppppppppp", "pbbbbbbbbp", "pbbbbbbbbp", "pbboooobbp", "pbookoooop", "pbboooobbp", "pbbbbbbbbp", "pprrrrrrpp", "pppppppppp"]
+        "palette": { "p": "#f4efe4", "b": "#7fc8e8", "B": "#4f9cc4", "o": "#f29c38", "O": "#d0752a", "k": "#2c2230", "r": "#e2574c", "w": "#ffffff" },
+        "rows": ["pppppppppppppp", "pbbbbbbbbbbbbp", "pbbwbbbbbbbbbp", "pbbbbbbbwbbbbp", "pbbbooooobbbbp", "pbbookoooobobp", "pbooooOOoooobp", "pbbooooooobobp", "pbbbooooobbbbp", "pbbbbbbbbbbbbp", "pBBBBBBBBBBBBp", "pBbBBBBBBbBBBp", "pppppppppppppp", "prrrrrrrrrrrrp", "prwrwwrwrwwrrp", "pppppppppppppp"]
       }
     }
   ]

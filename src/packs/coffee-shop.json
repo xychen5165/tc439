@@ -35,14 +35,14 @@
       "id": "drip-coffee",
       "name": "Drip coffee pot",
       "cost": 30,
-      "growDays": 1,
+      "growDays": 2,
       "chores": ["wipe", "restock"],
       "motion": "none",
       "harvest": {
         "mode": "repeat",
         "every": 1,
         "name": "coffee",
-        "sell": 14,
+        "sell": 4,
         "icon": {
           "palette": { "w": "#f4efe4", "c": "#6b4129" },
           "rows": ["wcccw", "wcccww", "wcccw.", ".www."]
@@ -65,14 +65,14 @@
       "id": "bread-oven",
       "name": "Bread oven",
       "cost": 90,
-      "growDays": 3,
+      "growDays": 4,
       "chores": ["wipe", "restock"],
       "motion": "none",
       "harvest": {
         "mode": "repeat",
         "every": 2,
         "name": "fresh loaves",
-        "sell": 60,
+        "sell": 13,
         "icon": {
           "palette": { "b": "#d9974a", "B": "#a8692e" },
           "rows": [".bbb.", "bBbBb", "bbbbb"]
@@ -95,14 +95,14 @@
       "id": "espresso",
       "name": "Espresso machine",
       "cost": 160,
-      "growDays": 3,
+      "growDays": 5,
       "chores": ["wipe", "restock"],
       "motion": "none",
       "harvest": {
         "mode": "repeat",
-        "every": 2,
+        "every": 3,
         "name": "espressos",
-        "sell": 95,
+        "sell": 20,
         "icon": {
           "palette": { "w": "#f4efe4", "c": "#3a2416" },
           "rows": ["w..w", "wccw", "wccww", ".ww.."]
@@ -129,8 +129,8 @@
       "cost": 20,
       "slot": "desk",
       "sprite": {
-        "palette": { "w": "#f4efe4", "c": "#c49a64", "C": "#6b4129" },
-        "rows": ["wwwwww..", "wcCCcw..", "wcccCwww", "wccccw.w", "wccccwww", ".wwww..."]
+        "palette": { "w": "#f4efe4", "W": "#d8d0c2", "s": "#ffffff", "C": "#6b4129", "a": "#e8d4b0" },
+        "rows": ["..wwwwwwww...", ".wCCaCCaCCw..", ".wCaaaaaaCw..", ".wCCaaaaCCwww", ".swCCaaCCwW.w", "..swwwwwwW.w.", "..swwwwwwWw..", "...wwwwwwW...", "WwwwwwwwwwwwW", ".WWWWWWWWWWW."]
       }
     },
     {
@@ -139,8 +139,8 @@
       "cost": 25,
       "slot": "wall",
       "sprite": {
-        "palette": { "k": "#2f3542", "w": "#f4efe4", "b": "#c49a64" },
-        "rows": ["kkkkkkkkkk", "kwkwkbbbkk", "kwwwkbkbkk", "kwkwkbbbkk", "kkkkkkkkkk"]
+        "palette": { "k": "#2f3542", "w": "#f4efe4", "b": "#c49a64", "B": "#9b6a45", "y": "#f5cf3f", "r": "#e2574c" },
+        "rows": ["BBBBBBBBBBBBBBBB", "BkkkkkkkkkkkkkkB", "BkwwwkwkwkwwkkkB", "BkkkkkkkkkkkkkkB", "BkkkwwwwwkkkkkkB", "BkkkwbbbwwkkykkB", "BkkkwbbbwkwkkkkB", "BkkkwwwwwwkkrkkB", "BkkkkwwwkkkkkkkB", "BkkkkkkkkkkkkkkB", "BkwkwwkwkkwwkwkB", "BkkkkkkkkkkkkkkB", "BBBBBBBBBBBBBBBB"]
       }
     }
   ]

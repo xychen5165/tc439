@@ -3,8 +3,13 @@
   "name": "Veggie Garden",
   "version": 1,
   "author": "Room 439",
-  "description": "Rows of tilled soil. Plant what's in season, water every plant every day, and add compost to the whole field every few days.",
+  "description": "Rows of tilled soil. Plant what's in season (even a Wisconsin winter has a few), water every plant each work day, and buy compost for a plant when you want it to sell for 25% more (it lasts 3 work days).",
   "catalogName": "Seed catalog",
+  "categories": [
+    { "id": "vegetable", "name": "Vegetables", "icon": "🥕" },
+    { "id": "fruit", "name": "Fruits", "icon": "🍓" },
+    { "id": "flower", "name": "Flowers", "icon": "🌷" }
+  ],
   "layout": "plots",
   "lossText": "wilted",
   "spellChance": 0.15,
@@ -20,10 +25,12 @@
       }
     },
     "compost": {
-      "label": "Add compost",
+      "label": "Compost",
       "every": 3,
-      "dieAfter": 6,
-      "scope": "zone",
+      "scope": "item",
+      "cost": 3,
+      "optional": true,
+      "bonus": 25,
       "icon": {
         "palette": { "s": "#c49a64", "d": "#8a6440", "g": "#6dbb5c" },
         "rows": ["..g.g...", "...g....", ".ssssss.", "ssdsssss", "ssssdsss", "sdssssds", "ssssssss", ".ssssss."]
@@ -33,15 +40,17 @@
   "items": [
     {
       "id": "carrot",
+      "category": "vegetable",
       "name": "Carrot",
-      "cost": 10,
-      "growDays": 2,
+      "desc": "Sweet, crunchy, loves cool weather.",
+      "cost": 15,
+      "growDays": 4,
       "seasons": ["spring", "fall"],
       "chores": ["water", "compost"],
       "harvest": {
         "mode": "once",
         "name": "carrot",
-        "sell": 24,
+        "sell": 22,
         "icon": {
           "palette": { "o": "#f08a2c", "g": "#6dbb5c" },
           "rows": [".g.g.", "..g..", ".ooo.", ".ooo.", "..oo.", "..o.."]
@@ -66,16 +75,19 @@
     },
     {
       "id": "tomato",
+      "category": "vegetable",
       "name": "Tomato vine",
+      "desc": "Slow start, then keeps giving.",
       "cost": 25,
-      "growDays": 3,
+      "growDays": 5,
       "seasons": ["summer"],
       "chores": ["water", "compost"],
       "harvest": {
         "mode": "repeat",
         "every": 2,
         "name": "tomatoes",
-        "sell": 18,
+        "sell": 9,
+        "times": 5,
         "icon": {
           "palette": { "r": "#e2473c", "R": "#b8302a", "g": "#6dbb5c", "w": "#ff9a8a" },
           "rows": ["..g..", ".rgr.", "rwrrr", "rrrrR", ".rrR."]
@@ -100,15 +112,17 @@
     },
     {
       "id": "sunflower",
+      "category": "flower",
       "name": "Sunflower",
+      "desc": "Taller than you, follows the sun.",
       "cost": 40,
-      "growDays": 4,
+      "growDays": 8,
       "seasons": ["summer"],
       "chores": ["water", "compost"],
       "harvest": {
         "mode": "once",
         "name": "sunflower",
-        "sell": 100,
+        "sell": 58,
         "icon": {
           "palette": { "y": "#f5cf3f", "b": "#7a4b2a" },
           "rows": [".yyy.", "yybyy", "ybbby", "yybyy", ".yyy."]
@@ -133,15 +147,17 @@
     },
     {
       "id": "pumpkin",
+      "category": "vegetable",
       "name": "Giant pumpkin",
-      "cost": 80,
-      "growDays": 5,
+      "desc": "Slow, but a big Halloween payout.",
+      "cost": 60,
+      "growDays": 12,
       "seasons": ["fall"],
       "chores": ["water", "compost"],
       "harvest": {
         "mode": "once",
         "name": "giant pumpkin",
-        "sell": 215,
+        "sell": 90,
         "icon": {
           "palette": { "o": "#f08a2c", "O": "#c8601c", "G": "#3f8a45" },
           "rows": ["..G..", ".ooo.", "oOoOo", "oOoOo", ".ooo."]
@@ -166,15 +182,17 @@
     },
     {
       "id": "lettuce",
+      "category": "vegetable",
       "name": "Butter lettuce",
-      "cost": 15,
-      "growDays": 2,
+      "desc": "Quick, cheap, a good first crop.",
+      "cost": 10,
+      "growDays": 3,
       "seasons": ["spring"],
       "chores": ["water", "compost"],
       "harvest": {
         "mode": "once",
         "name": "lettuce",
-        "sell": 34,
+        "sell": 15,
         "icon": {
           "palette": { "l": "#a6dd82", "g": "#6dbb5c" },
           "rows": [".lll.", "lglgl", "lgggl", ".lgl."]
@@ -195,9 +213,11 @@
     },
     {
       "id": "garlic",
+      "category": "vegetable",
       "name": "Garlic",
-      "cost": 10,
-      "growDays": 3,
+      "desc": "Shrugs off the cold under straw.",
+      "cost": 20,
+      "growDays": 5,
       "seasons": ["fall", "winter"],
       "chores": ["water", "compost"],
       "harvest": {
@@ -224,16 +244,19 @@
     },
     {
       "id": "kale",
+      "category": "vegetable",
       "name": "Winter kale",
-      "cost": 20,
-      "growDays": 3,
+      "desc": "Frost makes it sweeter. Regrows after picking.",
+      "cost": 25,
+      "growDays": 4,
       "seasons": ["fall", "winter"],
       "chores": ["water", "compost"],
       "harvest": {
         "mode": "repeat",
-        "every": 2,
+        "every": 3,
         "name": "kale leaves",
-        "sell": 16,
+        "sell": 10,
+        "times": 4,
         "icon": {
           "palette": { "k": "#3f8a65", "K": "#2c6a4c" },
           "rows": [".k.k.", "kkKkk", ".kKk.", "..K.."]
@@ -251,6 +274,632 @@
           "rows": ["..k.s..k..", ".kkk.lkkk.", "kklkkkklkk", ".kKklkKkk.", "kkkKkKkklk", ".kklKKkkk.", "..kkKKkk..", "....KK....", "....KK...."]
         }
       }
+    },
+    {
+      "id": "microgreens",
+      "category": "vegetable",
+      "name": "Windowsill microgreens",
+      "desc": "Tiny greens on a sunny sill. Easiest start.",
+      "cost": 8,
+      "growDays": 2,
+      "seasons": ["winter", "spring"],
+      "chores": ["water", "compost"],
+      "harvest": {
+        "mode": "once",
+        "name": "microgreens",
+        "sell": 11,
+        "icon": {
+          "palette": { "g": "#8fd06e", "G": "#5fae4e", "t": "#6f5a4a" },
+          "rows": ["g.g.g", "GgGgG", "ttttt"]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#8fd06e", "w": "#f4efe4", "t": "#6f5a4a", "T": "#4a3a30" },
+            "rows": ["..........", "..........", "..g...g...", "..w.g.w.g.", "tttttttttt", "tTTTTTTTTt", ".tttttttt."]
+          }
+        ],
+        "ready": {
+          "palette": { "g": "#8fd06e", "G": "#5fae4e", "w": "#f4efe4", "t": "#6f5a4a", "T": "#4a3a30" },
+          "rows": ["..g.g.g.g.", ".gGgGgGgG.", ".G.G.G.G..", "..w.w.w.w.", "tttttttttt", "tTTTTTTTTt", ".tttttttt."]
+        }
+      }
+    },
+    {
+      "id": "spinach",
+      "category": "vegetable",
+      "name": "Cold-frame spinach",
+      "desc": "Grows under glass, even in snow.",
+      "cost": 15,
+      "growDays": 4,
+      "seasons": ["winter", "spring"],
+      "chores": ["water", "compost"],
+      "harvest": {
+        "mode": "once",
+        "name": "spinach",
+        "sell": 22,
+        "icon": {
+          "palette": { "g": "#5fae4e", "l": "#8fd06e", "k": "#3f8a45" },
+          "rows": [".g.g.", "glglg", "ggkgg", ".gkg."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "s": "#8a5a3b" },
+            "rows": ["..........", "..........", "..........", "...gg.gg..", "..gGg.gGg.", "....gGg...", ".....G....", ".....G....", "....sss...", ".........."]
+          }
+        ],
+        "ready": {
+          "palette": { "g": "#5fae4e", "l": "#8fd06e", "k": "#3f8a45" },
+          "rows": ["..........", "..gg..gg..", ".gllg.glg.", ".glgggllg.", "..gglgkg..", ".gkgglgkg.", "..kgkkgk..", "...kkkk..."]
+        }
+      }
+    },
+    {
+      "id": "radish",
+      "category": "vegetable",
+      "name": "Winter radish",
+      "desc": "A long white daikon, mild in the cold.",
+      "cost": 20,
+      "growDays": 5,
+      "seasons": ["fall", "winter"],
+      "chores": ["water", "compost"],
+      "harvest": {
+        "mode": "once",
+        "name": "winter radish",
+        "sell": 29,
+        "icon": {
+          "palette": { "g": "#6dbb5c", "w": "#f4efe4", "W": "#d8d0c0" },
+          "rows": [".g.g.", "..g..", ".www.", ".wWw.", "..w.."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "s": "#8a5a3b" },
+            "rows": ["..........", "..........", "..........", "...gg.gg..", "..gGg.gGg.", "....gGg...", ".....G....", ".....G....", "....sss...", ".........."]
+          }
+        ],
+        "ready": {
+          "palette": { "g": "#6dbb5c", "G": "#3f8a45", "w": "#f4efe4", "W": "#d8d0c0" },
+          "rows": ["..g...g...", ".gGg.gGg..", "..gGgGg...", "...gGg....", "....GG....", "...wwww...", "...wWww...", "...wwWw...", "....wWw...", "....ww....", "....ww....", ".....w...."]
+        }
+      }
+    },
+    {
+      "id": "brussels",
+      "category": "vegetable",
+      "name": "Brussels sprouts",
+      "desc": "A tall stalk of tiny cabbages.",
+      "cost": 35,
+      "growDays": 8,
+      "seasons": ["fall", "winter"],
+      "chores": ["water", "compost"],
+      "harvest": {
+        "mode": "once",
+        "name": "Brussels sprouts",
+        "sell": 52,
+        "icon": {
+          "palette": { "b": "#8fd06e", "B": "#5fae4e" },
+          "rows": [".bb..", "bBbb.", ".bbbb", "..bBb", "...b."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "s": "#8a5a3b" },
+            "rows": ["..........", "..........", "..........", "...gg.gg..", "..gGg.gGg.", "....gGg...", ".....G....", ".....G....", "....sss...", ".........."]
+          },
+          {
+            "palette": { "g": "#5fae4e", "G": "#3f8a45" },
+            "rows": ["...gggg...", "..gGggGg..", "...gggg...", "....GG....", "....GG....", "...gGGg...", "....GG....", "....GG....", "..g.GG.g.."]
+          }
+        ],
+        "ready": {
+          "palette": { "g": "#5fae4e", "G": "#3f8a45", "b": "#8fd06e" },
+          "rows": ["...gggg...", "..gGggGg..", "...gggg...", "....GG....", "...bGGb...", "..bbGGbb..", "...bGGb...", "..bbGGbb..", "...bGGb...", "..bbGGbb..", "....GG....", "....GG....", "...gGGg...", "..g.GG.g.."]
+        }
+      }
+    },
+    {
+      "id": "shiitake",
+      "category": "vegetable",
+      "name": "Shiitake log",
+      "desc": "A mushroom log in the basement.",
+      "cost": 50,
+      "growDays": 5,
+      "seasons": ["winter"],
+      "chores": ["water", "compost"],
+      "motion": "none",
+      "harvest": {
+        "mode": "repeat",
+        "every": 2,
+        "name": "shiitake mushrooms",
+        "sell": 14,
+        "times": 5,
+        "icon": {
+          "palette": { "m": "#b07a4a", "M": "#7d4f2c", "c": "#e8d8b8" },
+          "rows": [".mmm.", "mMMMm", "..c..", "..c.."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "b": "#8a5a3b", "B": "#6a4329" },
+            "rows": ["............", "............", "............", "............", "bbbbbbbbbbbb", "bBbbBbbbBbbb", "bbbBbbBbbbBb", ".bbbbbbbbbb."]
+          }
+        ],
+        "ready": {
+          "palette": { "b": "#8a5a3b", "B": "#6a4329", "m": "#b07a4a", "M": "#7d4f2c", "c": "#e8d8b8" },
+          "rows": ["............", "..mmm...mm..", ".mMMMm.mMMm.", "..cc....c...", "bbbbbbbbbbbb", "bBbbBbbbBbbb", "bbbBbbBbbbBb", ".bbbbbbbbbb."]
+        }
+      }
+    },
+    {
+      "id": "cranberry",
+      "category": "fruit",
+      "name": "Cranberry bog",
+      "desc": "Wisconsin's state fruit!",
+      "cost": 50,
+      "growDays": 6,
+      "seasons": ["fall"],
+      "chores": ["water", "compost"],
+      "harvest": {
+        "mode": "repeat",
+        "every": 3,
+        "name": "cranberries",
+        "sell": 16,
+        "times": 5,
+        "icon": {
+          "palette": { "r": "#c8243c", "R": "#8c1a2c" },
+          "rows": [".r.r.", "rRrRr", ".rRr.", "..r.."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "s": "#8a5a3b" },
+            "rows": ["..........", "..........", "..........", "...gg.gg..", "..gGg.gGg.", "....gGg...", ".....G....", ".....G....", "....sss...", ".........."]
+          }
+        ],
+        "ready": {
+          "palette": { "g": "#4f9a44", "G": "#2f6a30", "r": "#c8243c", "R": "#8c1a2c" },
+          "rows": ["............", "..g.r..g.r..", ".gGgrRgGg.r.", "gGrgGgrgGgRg", ".gGRgGgrGgg.", "..gggGgggg..", "...gGGGgg...", "....GGGG...."]
+        }
+      }
+    },
+    {
+      "id": "strawberry",
+      "category": "fruit",
+      "name": "Strawberries",
+      "desc": "Pick-your-own season in June.",
+      "cost": 40,
+      "growDays": 5,
+      "seasons": ["spring"],
+      "chores": ["water", "compost"],
+      "harvest": {
+        "mode": "repeat",
+        "every": 2,
+        "name": "strawberries",
+        "sell": 12,
+        "times": 5,
+        "icon": {
+          "palette": { "r": "#e2473c", "R": "#b8302a", "y": "#f5cf3f", "g": "#6dbb5c", "G": "#3f8a45" },
+          "rows": [".g.g.", "rrGrr", "rRyRr", ".rRr.", "..r.."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "s": "#8a5a3b" },
+            "rows": ["..........", "..........", "..........", "...gg.gg..", "..gGg.gGg.", "....gGg...", ".....G....", ".....G....", "....sss...", ".........."]
+          }
+        ],
+        "ready": {
+          "palette": { "r": "#e2473c", "R": "#b8302a", "y": "#f5cf3f", "g": "#5fae4e", "G": "#3f8a45" },
+          "rows": ["..........", "..g.gg.g..", ".gGgGGgGg.", "gGgrgGgrGg", ".grRrgGrRr", "..rry..ryr", "...r....r."]
+        }
+      }
+    },
+    {
+      "id": "raspberry",
+      "category": "fruit",
+      "name": "Raspberry canes",
+      "desc": "Thorny canes, soft red berries.",
+      "cost": 35,
+      "growDays": 5,
+      "seasons": ["summer"],
+      "chores": ["water", "compost"],
+      "harvest": {
+        "mode": "repeat",
+        "every": 2,
+        "name": "raspberries",
+        "sell": 11,
+        "times": 5,
+        "icon": {
+          "palette": { "r": "#c8244c", "R": "#8c1a3c" },
+          "rows": [".rr..", "rRrr.", "rrRr.", ".rr.."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "s": "#8a5a3b" },
+            "rows": ["..........", "..........", "..........", "...gg.gg..", "..gGg.gGg.", "....gGg...", ".....G....", ".....G....", "....sss...", ".........."]
+          }
+        ],
+        "ready": {
+          "palette": { "r": "#c8244c", "R": "#8c1a3c", "g": "#5fae4e", "G": "#3f8a45" },
+          "rows": ["..g...g...", ".gGg.gGg..", "gGrGgGrGg.", ".gRrgGRrg.", "gGgGrRgGg.", ".gRrgGgRrg", "..gGg.gGg.", "...G...G..", "...G...G.."]
+        }
+      }
+    },
+    {
+      "id": "blueberry",
+      "category": "fruit",
+      "name": "Blueberry bush",
+      "desc": "Slow start, then covered in berries.",
+      "cost": 40,
+      "growDays": 7,
+      "seasons": ["summer"],
+      "chores": ["water", "compost"],
+      "harvest": {
+        "mode": "repeat",
+        "every": 2,
+        "name": "blueberries",
+        "sell": 14,
+        "times": 5,
+        "icon": {
+          "palette": { "b": "#4f6fc8", "B": "#2f4a8a", "l": "#a8c0f0" },
+          "rows": [".b.b.", "bBlbB", ".bBb."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "s": "#8a5a3b" },
+            "rows": ["..........", "..........", "..........", "...gg.gg..", "..gGg.gGg.", "....gGg...", ".....G....", ".....G....", "....sss...", ".........."]
+          }
+        ],
+        "ready": {
+          "palette": { "b": "#4f6fc8", "B": "#2f4a8a", "l": "#a8c0f0", "g": "#5fae4e", "G": "#3f8a45" },
+          "rows": ["...g.g....", "..gGgGg...", ".gbGgbGg..", "gGlbgGbbg.", ".gbBgGgbBg", "gGgGbbgGg.", ".gGgBlgGg.", "..gGGGGg..", "....GG...."]
+        }
+      }
+    },
+    {
+      "id": "watermelon",
+      "category": "fruit",
+      "name": "Watermelon",
+      "desc": "One big melon, worth the wait.",
+      "cost": 45,
+      "growDays": 10,
+      "seasons": ["summer"],
+      "chores": ["water", "compost"],
+      "motion": "none",
+      "harvest": {
+        "mode": "once",
+        "name": "watermelon",
+        "sell": 70,
+        "icon": {
+          "palette": { "g": "#3f8a45", "r": "#e2473c", "k": "#2b2131" },
+          "rows": ["ggggg", "rrrrr", ".rkr.", "..r.."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "v": "#6dbb5c", "g": "#3f8a45" },
+            "rows": ["............", "............", "............", "..v.....v...", ".vgv...vgv..", "..v.vvv.v...", "...v...v....", "............"]
+          }
+        ],
+        "ready": {
+          "palette": { "v": "#6dbb5c", "g": "#3f8a45", "G": "#2c6a30", "l": "#8fd06e" },
+          "rows": ["..v.....v...", ".vgv...vgv..", "...gggggggg.", "..gGlgGlgGlg", ".gGlgGlgGlgG", ".gGlgGlgGlgG", "..gGlgGlgGg.", "...gggggggg."]
+        }
+      }
+    },
+    {
+      "id": "cherry",
+      "category": "fruit",
+      "name": "Door County cherry tree",
+      "desc": "Wisconsin's famous tart cherries.",
+      "cost": 90,
+      "growDays": 10,
+      "seasons": ["summer"],
+      "chores": ["water", "compost"],
+      "motion": "none",
+      "harvest": {
+        "mode": "repeat",
+        "every": 3,
+        "name": "tart cherries",
+        "sell": 28,
+        "times": 5,
+        "icon": {
+          "palette": { "r": "#c8243c", "R": "#8c1a2c", "G": "#3f8a45" },
+          "rows": ["...G.", "..G.G", ".r..r", "rR.rR"]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#5fae4e", "G": "#3f8a45", "t": "#7a4b2a" },
+            "rows": ["............", "....gg......", "...gGgg.....", "....gg......", ".....t......", ".....t......", ".....t......", "....ttt....."]
+          }
+        ],
+        "ready": {
+          "palette": { "g": "#5fae4e", "G": "#3f8a45", "r": "#c8243c", "t": "#7a4b2a", "T": "#5a3420" },
+          "rows": ["...gggggg...", "..gGgrgGgg..", ".gGrgggGrgg.", "gGgggGgrgGgg", "gGrggGgggGrg", ".gggrgGgGgg.", "..gGgggrgg..", "...gggggg...", ".....tT.....", ".....tT.....", ".....tT.....", "....ttTt....", "...tt..Tt..."]
+        }
+      }
+    },
+    {
+      "id": "apple",
+      "category": "fruit",
+      "name": "Honeycrisp apple tree",
+      "desc": "Crisp apples for orchard season.",
+      "cost": 100,
+      "growDays": 10,
+      "seasons": ["fall"],
+      "chores": ["water", "compost"],
+      "motion": "none",
+      "harvest": {
+        "mode": "repeat",
+        "every": 3,
+        "name": "apples",
+        "sell": 30,
+        "times": 5,
+        "icon": {
+          "palette": { "r": "#d83a2a", "w": "#ff9a8a", "G": "#3f8a45" },
+          "rows": ["..G..", ".rrr.", "rrwrr", "rrrrr", ".rrr."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#5fae4e", "G": "#3f8a45", "t": "#7a4b2a" },
+            "rows": ["............", "....gg......", "...gGgg.....", "....gg......", ".....t......", ".....t......", ".....t......", "....ttt....."]
+          }
+        ],
+        "ready": {
+          "palette": { "g": "#5fae4e", "G": "#3f8a45", "r": "#d83a2a", "t": "#7a4b2a", "T": "#5a3420" },
+          "rows": ["...gggggg...", "..gGgrgGgg..", ".gGrgggGrgg.", "gGgggGgrgGgg", "gGrggGgggGrg", ".gggrgGgGgg.", "..gGgggrgg..", "...gggggg...", ".....tT.....", ".....tT.....", ".....tT.....", "....ttTt....", "...tt..Tt..."]
+        }
+      }
+    },
+    {
+      "id": "lemon",
+      "category": "fruit",
+      "name": "Potted Meyer lemon",
+      "desc": "A lemon tree that winters indoors.",
+      "cost": 70,
+      "growDays": 8,
+      "seasons": ["winter"],
+      "chores": ["water", "compost"],
+      "motion": "none",
+      "harvest": {
+        "mode": "repeat",
+        "every": 3,
+        "name": "Meyer lemons",
+        "sell": 22,
+        "times": 5,
+        "icon": {
+          "palette": { "y": "#f5d63f", "G": "#3f8a45" },
+          "rows": [".G...", ".yyy.", "yyyyy", ".yyy."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#5fae4e", "G": "#3f8a45", "t": "#7a4b2a", "o": "#c4703c", "O": "#9c4e34" },
+            "rows": ["............", "............", "............", "....gg......", "...gGgg.....", "....gg......", ".....t......", ".....t......", ".....t......", "...oooooo...", "...oOooOo...", "....oooo...."]
+          }
+        ],
+        "ready": {
+          "palette": { "g": "#5fae4e", "G": "#3f8a45", "y": "#f5d63f", "t": "#7a4b2a", "T": "#5a3420", "o": "#c4703c", "O": "#9c4e34" },
+          "rows": ["...gggggg...", "..gGgygGgg..", ".gGygggGygg.", "gGgggGgygGgg", ".gyggGgggyg.", "..gGgygGgg..", "...gggggg...", ".....tT.....", ".....tT.....", "...oooooo...", "...oOooOo...", "....oooo...."]
+        }
+      }
+    },
+    {
+      "id": "tulip",
+      "category": "flower",
+      "name": "Tulips",
+      "desc": "First color after winter.",
+      "cost": 10,
+      "growDays": 3,
+      "seasons": ["spring"],
+      "chores": ["water", "compost"],
+      "harvest": {
+        "mode": "once",
+        "name": "tulips",
+        "sell": 15,
+        "icon": {
+          "palette": { "r": "#e2473c", "R": "#b8302a", "G": "#3f8a45" },
+          "rows": [".r.r.", "rrRrr", "rRrRr", ".rrr.", "..G.."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "s": "#8a5a3b" },
+            "rows": ["..........", "..........", "..........", "...gg.gg..", "..gGg.gGg.", "....gGg...", ".....G....", ".....G....", "....sss...", ".........."]
+          },
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "b": "#9cd07a" },
+            "rows": ["..........", "..........", "....bb....", "....gb....", "....G.....", "..g.G.....", "..ggG.gg..", "....Gg....", "....G.....", "....G....."]
+          }
+        ],
+        "ready": {
+          "palette": { "r": "#e2473c", "R": "#b8302a", "g": "#6dbb5c", "G": "#3f8a45" },
+          "rows": ["..........", "...r.r....", "..rrRrr...", "..rRrRr...", "..rrrrr...", "...rrr....", "....G.....", ".g..G.....", ".gg.G.....", "..ggG.....", "....G.....", "....G....."]
+        }
+      }
+    },
+    {
+      "id": "peony",
+      "category": "flower",
+      "name": "Peonies",
+      "desc": "Big, fluffy blooms.",
+      "cost": 30,
+      "growDays": 7,
+      "seasons": ["spring"],
+      "chores": ["water", "compost"],
+      "harvest": {
+        "mode": "once",
+        "name": "peonies",
+        "sell": 45,
+        "icon": {
+          "palette": { "p": "#f2a6c8", "P": "#d9709e", "l": "#fbd3e4" },
+          "rows": [".ppp.", "plPlp", "pPPPp", ".ppp."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "s": "#8a5a3b" },
+            "rows": ["..........", "..........", "..........", "...gg.gg..", "..gGg.gGg.", "....gGg...", ".....G....", ".....G....", "....sss...", ".........."]
+          },
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "b": "#e8a0c0" },
+            "rows": ["..........", "..........", "....bb....", "....gb....", "....G.....", "..g.G.....", "..ggG.gg..", "....Gg....", "....G.....", "....G....."]
+          }
+        ],
+        "ready": {
+          "palette": { "p": "#f2a6c8", "P": "#d9709e", "l": "#fbd3e4", "g": "#6dbb5c", "G": "#3f8a45" },
+          "rows": ["...ppp....", "..plPlp...", ".ppPlPpp..", ".plPPPlp..", "..ppPpp...", "...ppp....", "....G.....", "..ggG.gg..", ".gGgGgGg..", "...gGg....", "....G....."]
+        }
+      }
+    },
+    {
+      "id": "zinnia",
+      "category": "flower",
+      "name": "Zinnias",
+      "desc": "The more you pick, the more they bloom.",
+      "cost": 25,
+      "growDays": 5,
+      "seasons": ["summer"],
+      "chores": ["water", "compost"],
+      "harvest": {
+        "mode": "repeat",
+        "every": 2,
+        "name": "zinnias",
+        "sell": 9,
+        "times": 5,
+        "icon": {
+          "palette": { "o": "#f08a2c", "y": "#f5cf3f", "G": "#3f8a45" },
+          "rows": [".o.o.", "ooyoo", ".ooo.", "..G.."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "s": "#8a5a3b" },
+            "rows": ["..........", "..........", "..........", "...gg.gg..", "..gGg.gGg.", "....gGg...", ".....G....", ".....G....", "....sss...", ".........."]
+          }
+        ],
+        "ready": {
+          "palette": { "o": "#f08a2c", "y": "#f5cf3f", "m": "#e2473c", "g": "#6dbb5c", "G": "#3f8a45" },
+          "rows": ["...o.o....", "..ooooo...", ".oomymoo..", "..ooyoo...", "...o.o....", "....G.....", "...gG.....", "....Gg....", "..g.G.....", "..ggG.....", "....G....."]
+        }
+      }
+    },
+    {
+      "id": "mum",
+      "category": "flower",
+      "name": "Potted mums",
+      "desc": "On every porch in the fall.",
+      "cost": 30,
+      "growDays": 7,
+      "seasons": ["fall"],
+      "chores": ["water", "compost"],
+      "harvest": {
+        "mode": "once",
+        "name": "potted mums",
+        "sell": 45,
+        "icon": {
+          "palette": { "y": "#e0a92a", "Y": "#b87a1c", "r": "#c8501c", "G": "#3f8a45" },
+          "rows": ["y.y.y", "yYyYy", ".yry.", "..G.."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#6dbb5c", "G": "#3f8a45", "s": "#8a5a3b" },
+            "rows": ["..........", "..........", "..........", "...gg.gg..", "..gGg.gGg.", "....gGg...", ".....G....", ".....G....", "....sss...", ".........."]
+          }
+        ],
+        "ready": {
+          "palette": { "y": "#e0a92a", "Y": "#b87a1c", "r": "#c8501c", "R": "#8f3412", "g": "#6dbb5c", "G": "#3f8a45", "p": "#b5653a" },
+          "rows": ["..yy..yy....", ".yYyy.yYy.yy", "yyYyrryyYyYy", ".yyrRryyyyy.", "yYyyrryYyYyy", ".yyyGyyyyGy.", "..gGgGgGgg..", "...gGGGGg...", "...pppppp..."]
+        }
+      }
+    },
+    {
+      "id": "poinsettia",
+      "category": "flower",
+      "name": "Poinsettia",
+      "desc": "Holiday red, grown indoors.",
+      "cost": 40,
+      "growDays": 8,
+      "seasons": ["winter"],
+      "chores": ["water", "compost"],
+      "motion": "none",
+      "harvest": {
+        "mode": "once",
+        "name": "poinsettia",
+        "sell": 60,
+        "icon": {
+          "palette": { "r": "#d02a3a", "R": "#9c1a2a", "y": "#f5cf3f", "o": "#d9a92a" },
+          "rows": ["r.r.r", "rRyRr", ".rRr.", ".ooo."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#5fae4e", "G": "#3f8a45", "o": "#d9a92a", "O": "#b8892a" },
+            "rows": ["............", "............", "............", "............", "....gGg.....", "...gGgGg....", "....gGg.....", "...oooooo...", "...oOooOo...", "....oooo...."]
+          }
+        ],
+        "ready": {
+          "palette": { "r": "#d02a3a", "R": "#9c1a2a", "y": "#f5cf3f", "g": "#5fae4e", "G": "#3f8a45", "o": "#d9a92a", "O": "#b8892a" },
+          "rows": ["..r....r....", ".rRr..rRr...", "rrRrryrrRrr.", ".rrRyyyRrr..", "rRrrryrrrRr.", ".gr.rRr.rg..", "gGg..r..gGg.", "...oooooo...", "...oOooOo...", "....oooo...."]
+        }
+      }
+    },
+    {
+      "id": "amaryllis",
+      "category": "flower",
+      "name": "Amaryllis",
+      "desc": "Huge blooms on a winter sill.",
+      "cost": 25,
+      "growDays": 6,
+      "seasons": ["winter"],
+      "chores": ["water", "compost"],
+      "motion": "none",
+      "harvest": {
+        "mode": "once",
+        "name": "amaryllis",
+        "sell": 38,
+        "icon": {
+          "palette": { "r": "#d02a3a", "w": "#f4efe4", "G": "#3f8a45" },
+          "rows": ["r.r..", "rwr.r", ".rrwr", "..G.."]
+        }
+      },
+      "sprites": {
+        "stages": [
+          {
+            "palette": { "g": "#5fae4e", "G": "#3f8a45", "p": "#b5653a", "P": "#8a4a2a" },
+            "rows": ["..........", "..........", "..........", "..........", "....G.....", "....GG....", "...gGG....", "..g.GG.g..", "...gGGg...", "...pppp...", "...pPPp..."]
+          }
+        ],
+        "ready": {
+          "palette": { "r": "#d02a3a", "w": "#f4efe4", "g": "#5fae4e", "G": "#3f8a45", "p": "#b5653a", "P": "#8a4a2a" },
+          "rows": ["..r....r..", ".rwr..rwr.", "rrwrrrrwrr", ".rrr..rrr.", "...rGGr...", "....GG....", "....GG....", "....GG....", "...gGG....", "..g.GG.g..", "...gGGg...", "...pppp...", "...pPPp..."]
+        }
+      }
     }
   ],
   "decorations": [
@@ -260,8 +909,8 @@
       "cost": 15,
       "slot": "desk",
       "sprite": {
-        "palette": { "g": "#5fa35a", "G": "#3f7a45", "f": "#ec8fb8", "p": "#c46a46", "P": "#9c4e34" },
-        "rows": ["...f....", "..ggg...", "g.gGg...", "gggGg.g.", ".ggGgggg", "..gGg...", "..ggg...", ".ppppp..", ".pPPPp..", "..ppp..."]
+        "palette": { "g": "#5fa35a", "G": "#3f7a45", "l": "#8fd08a", "f": "#ec8fb8", "F": "#f6c1d8", "p": "#c46a46", "P": "#9c4e34" },
+        "rows": [".....fF.....", "....gffg....", "....glGg....", ".g..glGg....", "gl..glGg..g.", "glg.glGg.gG.", ".lggglGg.gG.", "..gggGGg.gG.", "....glGggGG.", "....glGgGG..", "....glGg....", "pppppppppppp", ".pPppppppPp.", ".pPpppppppp.", "..pPppppPp..", "...PPPPPP..."]
       }
     },
     {
@@ -270,18 +919,18 @@
       "cost": 30,
       "slot": "desk",
       "sprite": {
-        "palette": { "y": "#f5cf3f", "b": "#7a4b2a", "g": "#6dbb5c", "v": "#7fc8e8", "V": "#4f9cc4" },
-        "rows": [".yyy....", "yybyy.yy", ".yyy.ybby", "..g...yy.", "..g..g...", "..gggg...", ".vvvvv...", ".vVvvv...", ".vvvvv...", "..vvv...."]
+        "palette": { "y": "#f5cf3f", "Y": "#d9a92a", "b": "#7a4b2a", "g": "#6dbb5c", "G": "#3f8a45", "v": "#7fc8e8", "V": "#4f9cc4", "w": "#d8f1ff" },
+        "rows": [".yyy........", "yybyy..yyy..", "ybbby.yybyy.", "yybyy.ybbby.", ".yyy..yybyy.", "..g....yyy..", "..g..g..g...", "..gGg..g....", "...g.gg.....", "...ggg......", "..vvvvvv....", ".vwvvvvvV...", ".vwvvvvvV...", ".vvvvvvvV...", "..vvvvvV....", "..VVVVVV...."]
       }
     },
     {
       "id": "fern",
-      "name": "Floor fern",
+      "name": "Potted fern",
       "cost": 25,
-      "slot": "floor",
+      "slot": "desk",
       "sprite": {
-        "palette": { "g": "#6dbb5c", "G": "#3f8a45", "p": "#e9e3d6", "P": "#bfb7a6" },
-        "rows": ["....g..g....", "..g.gG.G.g..", ".gG..gGg..Gg", "g..gGgGgGg..", ".gGg.GGG.gG.", "..ggGgGgGg..", "...gGGGGg...", "..pppppppp..", "..pPpppppP..", "...pppppp...", "...pppppp..."]
+        "palette": { "g": "#6dbb5c", "G": "#3f8a45", "l": "#9ad98a", "p": "#e9e3d6", "P": "#bfb7a6", "s": "#6b4a30" },
+        "rows": [".......l........", "...l..lgl..l....", "..lg..gGg..gl...", ".lgG.lgGgl.Ggl..", ".gG..gG.Gg..Gg..", "lgG.lgG.Ggl.Ggl.", "gG..gG...Gg..Gg.", "g..lgG.l.Ggl..g.", "..lgG.lgl.Ggl...", ".lgG..gGg..Ggl..", "..gGggGGGggGg...", "...ssssssssss...", "..pppppppppppp..", "..pPpppppppppP..", "...pPpppppppP...", "....PPPPPPPP...."]
       }
     }
   ]

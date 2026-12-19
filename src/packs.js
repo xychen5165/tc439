@@ -6,6 +6,7 @@ const builtIn = Object.values(import.meta.glob('./packs/*.json', { eager: true, 
 export const LAYOUTS = ['plots', 'pond', 'pasture', 'cave', 'shop', 'lab'];
 const SEASON_IDS = ['spring', 'summer', 'fall', 'winter'];
 export const SLOTS = ['desk', 'wall', 'floor'];
+export const MAT_ROWS = 10; // only mats (rugs, flat things) go on the floor: at most this tall
 const MAX_SPRITE = 24;
 const ID = /^[a-z0-9][a-z0-9-]{0,31}$/;
 const HEX = /^#[0-9a-fA-F]{6}$/;
@@ -46,14 +47,19 @@ export function validatePack(p) {
   }
   if (p.spellChance !== undefined && !num(p.spellChance, 0, 0.5)) errs.push('"spellChance" must be between 0 and 0.5');
   if (p.catalogName !== undefined && (typeof p.catalogName !== 'string' || p.catalogName.length > 40)) errs.push('"catalogName" must be text (max 40 characters)');
+  const cats = p.categories || [];
+  if (p.categories !== undefined && (!Array.isArray(cats) || cats.some((c) => !c || !ID.test(c.id || '') || typeof c.name !== 'string' || !c.name))) errs.push('"categories" must be a list of { "id", "name", "icon" } (ids are lowercase letters, numbers or dashes)');
   for (const [cid, c] of Object.entries(p.chores || {})) {
     const w = `chore "${cid}"`;
     if (!ID.test(cid)) errs.push(`${w}: id must be lowercase letters, numbers or dashes`);
     if (!c || typeof c !== 'object') { errs.push(`${w}: must be an object`); continue; }
     if (typeof c.label !== 'string' || !c.label) errs.push(`${w}: "label" is required`);
     if (!num(c.every, 1, 14)) errs.push(`${w}: "every" must be 1 to 14 days`);
-    if (!num(c.dieAfter, (c.every || 1) + 1, 30)) errs.push(`${w}: "dieAfter" must be more than "every" (max 30)`);
+    if (!c.optional && !num(c.dieAfter, (c.every || 1) + 1, 30)) errs.push(`${w}: "dieAfter" must be more than "every" (max 30)`);
+    if (c.optional !== undefined && typeof c.optional !== 'boolean') errs.push(`${w}: "optional" must be true or false`);
+    if (c.bonus !== undefined && !num(c.bonus, 0, 200)) errs.push(`${w}: "bonus" must be a percent from 0 to 200`);
     if (c.scope && !['item', 'zone'].includes(c.scope)) errs.push(`${w}: "scope" must be "item" or "zone"`);
+    if (c.cost !== undefined && !num(c.cost, 0, 10000)) errs.push(`${w}: "cost" must be a number of bread from 0`);
     checkSprite(c.icon, `${w} icon`, errs);
   }
   const seen = new Set();
@@ -63,6 +69,8 @@ export function validatePack(p) {
     if (seen.has(it.id)) errs.push(`${w}: duplicate id`);
     seen.add(it.id);
     if (typeof it.name !== 'string' || !it.name) errs.push(`${w}: "name" is required`);
+    if (it.desc !== undefined && (typeof it.desc !== 'string' || it.desc.length > 200)) errs.push(`${w}: "desc" must be text (max 200 characters)`);
+    if (it.category !== undefined && !(Array.isArray(cats) && cats.some((c) => c && c.id === it.category))) errs.push(`${w}: "category" must be one of the ids in "categories"`);
     if (!num(it.cost, 0, 100000)) errs.push(`${w}: "cost" must be a number from 0`);
     if (!num(it.growDays, 1, 60)) errs.push(`${w}: "growDays" must be 1 to 60`);
     if (!Array.isArray(it.chores) || !it.chores.length) errs.push(`${w}: "chores" must list at least one chore id`);
@@ -72,6 +80,7 @@ export function validatePack(p) {
     else {
       if (!['once', 'repeat'].includes(h.mode)) errs.push(`${w}: harvest "mode" must be "once" or "repeat"`);
       if (h.mode === 'repeat' && !num(h.every, 1, 30)) errs.push(`${w}: harvest "every" must be 1 to 30 days`);
+      if (h.times !== undefined && (h.mode !== 'repeat' || !num(h.times, 1, 100))) errs.push(`${w}: harvest "times" (1 to 100) is only for repeat harvests`);
       if (!num(h.sell, 0, 100000)) errs.push(`${w}: harvest "sell" must be a number`);
       if (h.icon) checkSprite(h.icon, `${w} harvest icon`, errs);
     }
@@ -93,6 +102,7 @@ export function validatePack(p) {
     if (!num(d.cost, 0, 100000)) errs.push(`${w}: "cost" must be a number from 0`);
     if (!SLOTS.includes(d.slot)) errs.push(`${w}: "slot" must be desk, wall or floor`);
     checkSprite(d.sprite, w, errs);
+    if (d.slot === 'floor' && d.sprite && Array.isArray(d.sprite.rows) && d.sprite.rows.length > MAT_ROWS) errs.push(`${w}: only mats go on the floor: a floor sprite can be at most ${MAT_ROWS} rows tall`);
   });
   return errs.slice(0, 25);
 }

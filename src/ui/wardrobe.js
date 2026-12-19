@@ -1,6 +1,6 @@
 // Screen 1: the wardrobe. Pick clothes like a dress-up game, then (optionally)
 // touch up pixels with the pencil.
-import { OPTIONS, renderPose, frontGrid, randomLook, defaultLook, normalizeLook } from '../character.js';
+import { OPTIONS, renderPose, frontGrid, randomLook, defaultLook, normalizeLook, hasCurl, hasStyle } from '../character.js';
 import { $, el, toast } from './dom.js';
 
 let look, view = 'front', tab = 'hair', onDone;
@@ -19,17 +19,17 @@ function drawPreview() {
   ctx.drawImage(renderPose(look, view, 'down', 0), 0, 0, 18, 26, 9, 0, 162, 234);
 }
 
-function mini(l) {
+function mini(l, view = 'front') {
   const c = el('canvas', { width: 18, height: 26 });
-  c.getContext('2d').drawImage(renderPose(l, 'front', 'down', 0), 0, 0);
+  c.getContext('2d').drawImage(renderPose(l, view, 'down', 0), 0, 0);
   return c;
 }
 
-function styleGrid(key, list, colorKey) {
+function styleGrid(key, list, view = 'front') {
   const grid = el('div', { class: 'opt-grid' });
   list.forEach((o) => {
     const b = el('button', { class: 'opt', 'aria-pressed': String(look[key] === o.id) });
-    b.append(mini({ ...look, [key]: o.id }), el('span', {}, o.name));
+    b.append(mini({ ...look, [key]: o.id }, view), el('span', {}, o.name));
     b.onclick = () => { look[key] = o.id; refresh(); };
     grid.append(b);
   });
@@ -56,7 +56,13 @@ function renderTab() {
   const body = $('#w-body');
   body.innerHTML = '';
   const dressNote = () => (look.dress !== 'none' ? el('p', { class: 'hint' }, 'You are wearing a dress, which covers this. Pick "No dress" on the Dress tab to show it.') : null);
-  if (tab === 'hair') body.append(sub('Style'), styleGrid('hair', OPTIONS.hair), sub('Colour'), swatches('hairColor', OPTIONS.hairColor));
+  if (tab === 'hair') {
+    // length first; curls for anything but bald; a style only for shoulder-length and long hair
+    body.append(sub('Length'), styleGrid('hairLen', OPTIONS.hairLen));
+    if (hasCurl(look)) body.append(sub('Curls'), styleGrid('hairCurl', OPTIONS.hairCurl));
+    if (hasStyle(look)) body.append(sub('Style'), styleGrid('hairStyle', OPTIONS.hairStyle, 'side'));
+    if (hasCurl(look)) body.append(sub('Colour'), swatches('hairColor', OPTIONS.hairColor));
+  }
   if (tab === 'clothes') body.append(dressNote() || '', sub('Top'), styleGrid('outfit', OPTIONS.outfit), sub('Top colour'), swatches('outfitColor', OPTIONS.clothColor));
   if (tab === 'skin') {
     body.append(sub('Skin colour'), swatches('skin', OPTIONS.skin), sub('Eyes'), styleGrid('eyes', OPTIONS.eyes), sub('Eye colour'), swatches('eyeColor', OPTIONS.eyeColor));
@@ -145,8 +151,17 @@ function refresh(full = true) {
   if (full) renderTab();
 }
 
-/** lockedName: the name that came with the invite code. People can't change it, so nobody can pose as a teammate. */
-export function openWardrobe(existing, name, done, lockedName = null) {
+/**
+ * lockedName: the name that came with the invite code. People can't change it, so nobody can pose as a teammate.
+ * cancel: given when changing your look later (not during first-time setup): the setup steps
+ * are hidden and a "Back to the office" button leaves without changing anything.
+ * role: their role at TC (optional), shown on their profile card.
+ */
+export function openWardrobe(existing, name, done, lockedName = null, cancel = null, role = '') {
+  $('#w-role').value = role || '';
+  $('#w-steps').hidden = !!cancel;
+  $('#w-cancel').hidden = !cancel;
+  $('#w-cancel').onclick = cancel;
   look = normalizeLook(structuredClone(existing || defaultLook()));
   onDone = done;
   tab = 'hair'; view = 'front';
@@ -157,11 +172,11 @@ export function openWardrobe(existing, name, done, lockedName = null) {
   refresh();
   document.querySelectorAll('#screen-wardrobe [data-view]').forEach((b) => { b.onclick = () => { view = b.dataset.view; drawPreview(); }; });
   $('#w-random').onclick = () => { look = randomLook(); refresh(); };
-  $('#w-hint').textContent = existing ? 'Changes save when you continue.' : 'Everyone in 439 will see this character.';
-  $('#w-next').textContent = existing ? 'Save and go back →' : 'Next: pick your cubicle →';
+  $('#w-hint').textContent = cancel ? 'Nothing changes until you save.' : existing ? 'Changes save when you continue.' : 'Everyone in 439 will see this character.';
+  $('#w-next').textContent = cancel ? 'Save my look' : existing ? 'Next: pick your cubicle →' : 'Next: pick your cubicle →';
   $('#w-next').onclick = () => {
     const nm = $('#w-name').value.trim();
     if (!nm) { toast('Type your name first 🙂'); $('#w-name').focus(); return; }
-    onDone({ look, name: nm });
+    onDone({ look, name: nm, role: $('#w-role').value.trim().slice(0, 40) });
   };
 }

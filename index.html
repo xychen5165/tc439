@@ -6,7 +6,7 @@
     <title>Room 439 · Technical Computing</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="app">
@@ -34,11 +34,13 @@
       <section id="screen-wardrobe" class="screen" hidden>
         <header class="setup-head">
           <div class="brand">Room 439 <span>Technical Computing</span></div>
-          <div class="steps"><b>1 · Character</b> → 2 · Cubicle → 3 · Office</div>
+          <div class="steps" id="w-steps"><b>1 · Character</b> → 2 · Cubicle → 3 · Office</div>
+          <div class="row head-actions"><span class="hint" id="w-hint"></span><button class="btn" id="w-cancel" hidden>← Back to the office</button><button class="btn primary" id="w-next">Next: pick your cubicle →</button></div>
         </header>
         <div class="wardrobe">
           <div class="mirror panel">
             <label class="name-field">Your name<input id="w-name" maxlength="20" placeholder="e.g. Xin" /></label>
+            <label class="name-field">Your role at TC<input id="w-role" maxlength="40" placeholder="e.g. Student technician" /></label>
             <div class="mirror-frame"><canvas id="w-preview" width="180" height="260"></canvas></div>
             <div class="row center">
               <button class="btn small" data-view="front">Front</button>
@@ -52,65 +54,68 @@
             <div id="w-body" class="closet-body"></div>
           </div>
         </div>
-        <footer class="setup-foot"><span class="hint" id="w-hint"></span><button class="btn primary" id="w-next">Next: pick your cubicle →</button></footer>
       </section>
 
-      <!-- 2. Set up your cubicle -->
+      <!-- 2. Set up your cubicle: the cubicle big on the left (as seen from your chair), things for it on the right -->
       <section id="screen-cubicle" class="screen" hidden>
         <header class="setup-head">
           <div class="brand">Room 439 <span>Technical Computing</span></div>
-          <div class="steps">1 · Character → <b>2 · Cubicle</b> → 3 · Office</div>
+          <div class="steps" id="c-steps">1 · Character → <b>2 · Cubicle</b> → 3 · Office</div>
+          <div class="row head-actions"><button class="btn" id="c-back">← Back to wardrobe</button><button class="btn" id="c-cancel" hidden>✖ Cancel</button><button class="btn" id="c-undo" disabled>↶ Undo</button><button class="btn primary" id="c-done">Enter Room 439 →</button></div>
         </header>
         <div class="cubicle">
           <div class="panel map-panel">
-            <div class="row spread"><h3 id="c-left-title">Pick your desk</h3><button class="btn small" id="c-switch" hidden>Change desk</button></div>
+            <div class="row spread"><h3 id="c-left-title">Pick your desk</h3><span class="desk-note" id="c-desk-note"></span></div>
             <div class="map-wrap">
               <canvas id="c-map" width="480" height="288"></canvas>
-              <canvas id="c-zoom" width="420" height="440" hidden></canvas>
+              <canvas id="c-view" width="600" height="390" hidden></canvas>
             </div>
-            <p class="hint" id="c-hint">Green desks are free. Click one to claim it.</p>
+            <div class="row spread view-foot"><p class="hint" id="c-hint">Green desks are free. Click one to claim it.</p><button class="btn small" id="c-putaway" hidden>📦 Put away</button></div>
           </div>
-          <div class="panel decor-panel">
+          <div class="panel decor-panel" id="c-shop-panel">
             <h3 id="c-title">Design your own cubicle space</h3>
-            <div class="coins-line">You have <b id="c-coins">0</b> 🍞</div>
-            <div id="c-slots"></div>
+            <div class="coins-line">You have <b id="c-coins">0</b> 🍞 <span class="free-picks" id="c-free"></span></div>
+            <nav class="tabs" id="c-tabs"></nav>
+            <div id="c-shop"></div>
           </div>
         </div>
-        <footer class="setup-foot"><button class="btn" id="c-back">← Back to wardrobe</button><button class="btn primary" id="c-done">Enter Room 439 →</button></footer>
       </section>
 
       <!-- 3. Main view: office or farm -->
       <section id="screen-main" class="screen" hidden>
         <header class="topbar">
-          <div class="brand">Room 439</div>
           <nav class="actions">
-            <button class="btn tab" id="go-office">🏢 Office</button>
-            <button class="btn tab" id="go-farm">🌱 My farm</button>
+            <button class="btn" id="fullscreen" title="Full screen">⛶ Full screen</button>
+            <button class="btn" id="quick-farm"></button>
+            <button class="btn status-btn" id="set-status" title="Set your status"></button>
             <span class="farm-only" id="farm-actions"></span>
-            <button class="btn" id="go-settings">⚙️ Settings</button>
           </nav>
-          <div class="clock" id="clock" aria-live="off"></div>
+          <button class="btn people-btn" id="toggle-people" aria-pressed="false" title="Show or hide your friends">👥 Friends</button>
+          <button class="btn people-btn" id="toggle-ranking" aria-pressed="false" title="Rankings: who checks in the most, who's first in the most, and who waters the plants the most">🏆 Rankings</button>
           <div class="coins" id="my-coins"></div>
-          <button class="profile" id="profile" title="Your profile"></button>
+          <div class="clock" id="clock" aria-live="off"></div>
+          <button class="profile" id="profile" title="Settings, your look, your cubicle and the weather"></button>
         </header>
-        <div class="main-body">
+        <div class="main-body" id="main-body">
           <div class="stage">
             <div id="game"></div>
             <div id="overlay"></div>
+            <div id="banner" class="banner" hidden></div>
             <div id="farm-tools" class="farm-tools" hidden></div>
             <div id="viewing" class="viewing" hidden></div>
           </div>
-          <aside class="players panel">
+          <aside class="players panel" id="players" hidden>
             <h3 id="list-title">Who's here</h3>
+            <div id="rank-tabs" class="row rank-tabs" hidden></div>
             <ol id="player-list"></ol>
             <div id="farm-log" class="farm-log farm-only"></div>
           </aside>
         </div>
-        <footer class="statusbar" id="statusbar"></footer>
       </section>
     </div>
     <div id="pop" class="pop" hidden></div>
     <div id="modal" class="modal" hidden></div>
+    <div id="confirm" class="modal confirm-layer" hidden></div>
     <div id="toasts"></div>
     <script type="module" src="/src/main.js"></script>
   </body>

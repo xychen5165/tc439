@@ -18,15 +18,35 @@ export function layoutLabels() {
   const lr = layer.getBoundingClientRect();
   const s = cr.width / gameW;
   layer.innerHTML = '';
-  for (const l of labels) {
+  const placed = [];
+  // lowest tags first; a tag that would cover one already placed moves up above it
+  [...labels].sort((a, b) => b.y - a.y).forEach((l) => {
     const el = document.createElement('div');
     el.className = 'tag ' + (l.cls || '');
     el.innerHTML = l.html;
     el.style.left = `${cr.left - lr.left + l.x * s}px`;
-    el.style.top = `${cr.top - lr.top + l.y * s}px`;
+    let top = cr.top - lr.top + l.y * s;
+    el.style.top = `${top}px`;
     if (l.onClick) { el.classList.add('clickable'); el.addEventListener('click', l.onClick); }
     layer.appendChild(el);
-  }
+    if (!/\bname\b/.test(l.cls || '')) return;
+    for (let tries = 0; tries < 8; tries++) {
+      const r = el.getBoundingClientRect();
+      const hit = placed.find((p) => r.left < p.right - 2 && r.right > p.left + 2 && r.top < p.bottom - 1 && r.bottom > p.top + 1);
+      if (!hit) break;
+      top -= r.bottom - hit.top + 1;
+      el.style.top = `${top}px`;
+    }
+    placed.push(el.getBoundingClientRect());
+  });
+}
+
+/** A banner across the top of the game (the team meeting), or '' to hide it. */
+export function setBanner(text) {
+  const b = document.getElementById('banner');
+  if (!b) return;
+  b.textContent = text;
+  b.hidden = !text;
 }
 export function gameToScreen(x, y) {
   const canvas = document.querySelector('#game canvas');
